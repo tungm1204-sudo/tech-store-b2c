@@ -194,21 +194,11 @@
         @yield('content')
     </main>
 
-    <footer class="bg-dark text-light py-4 mt-auto">
-        <div class="container">
-            <div class="row g-3 align-items-center">
-                <div class="col-md-6">
-                    <h6 class="fw-bold mb-1"><i class="bi bi-cpu-fill text-info me-2"></i>TechStore B2C E-Commerce Platform</h6>
-                    <p class="small text-secondary mb-0">Đề tài BTL Lập trình Web • Nhóm 5 Sinh viên: Điền, Tuyến, Phúc, Trung Anh, Nguyễn Minh Tự (20232059).</p>
-                </div>
-                <div class="col-md-6 text-md-end small text-secondary">
-                    <a href="{{ url('/api/v1/products') }}" class="text-info text-decoration-none me-3" target="_blank"><i class="bi bi-braces me-1"></i>REST API v1 (/products)</a>
-                    <a href="{{ url('/api/v1/stats') }}" class="text-info text-decoration-none me-3" target="_blank"><i class="bi bi-graph-up me-1"></i>API /stats</a>
-                    <span>Laravel 9 MVC • MySQL InnoDB</span>
-                </div>
-            </div>
-        </div>
-    </footer>
+    <footer class="bg-dark text-white py-4 mt-auto">
+    <div class="container">
+        {{-- Nội dung footer sẽ thêm sau --}}
+    </div>
+</footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     @stack('scripts')
