@@ -59,6 +59,7 @@ Route::delete('/cart/coupon', [CartController::class, 'removeCoupon'])->name('ca
 Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
 Route::post('/checkout', [CheckoutController::class, 'store'])->middleware('throttle:10,1')->name('checkout.store');
 Route::get('/checkout/orders/{order}/payment', [CheckoutController::class, 'payment'])->whereNumber('order')->name('checkout.payment');
+Route::get('/checkout/orders/{order}/payment-status', [CheckoutController::class, 'paymentStatus'])->whereNumber('order')->name('checkout.payment-status');
 Route::get('/checkout/orders/{order}/result', [CheckoutController::class, 'result'])->whereNumber('order')->name('checkout.result');
 Route::post('/checkout/orders/{order}/mock-paid', [CheckoutController::class, 'mockPaid'])->whereNumber('order')->name('checkout.mock-paid');
 

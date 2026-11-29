@@ -58,11 +58,64 @@
                         <a href="{{ route('checkout.result', $order) }}" class="btn btn-outline-secondary w-100 mt-2">Xem trạng thái đơn hàng</a>
                     </div>
                 </div>
-                <div class="alert alert-info mt-4 mb-0 small">
-                    Đây là QR động VietQR Quick Link. Hệ thống chưa tự đối soát tiền vào ngân hàng; nút xác nhận phía trên chỉ hiển thị trong môi trường local để trình diễn. Thanh toán thật cần API/webhook từ ngân hàng hoặc đơn vị trung gian.
+                <div id="payment-notice" class="alert alert-info mt-4 mb-0 small" role="status" aria-live="polite">
+                    Trang sẽ tự kiểm tra trạng thái đơn mỗi 5 giây. QR không tự xác minh tiền đã về tài khoản; trạng thái đổi khi hệ thống nhận được xác nhận thanh toán.
                 </div>
             </div>
         </div>
     </div>
 </div>
+<script>
+(function () {
+    const notice = document.getElementById('payment-notice');
+    if (!notice) return;
+
+    const statusUrl = @json(route('checkout.payment-status', $order));
+    const resultUrl = @json(route('checkout.result', $order));
+    let stopped = false;
+    let inFlight = false;
+
+    async function checkStatus() {
+        if (stopped || inFlight) return;
+        inFlight = true;
+
+        try {
+            const response = await fetch(statusUrl, {
+                headers: { 'Accept': 'application/json' },
+                credentials: 'same-origin'
+            });
+            if (!response.ok) return;
+
+            const data = await response.json();
+            if (data.payment_status === 'paid') {
+                stopped = true;
+                notice.className = 'alert alert-success mt-4 mb-0';
+                notice.textContent = 'Thanh toán đã được xác nhận. Đang mở kết quả đơn hàng…';
+                window.location.href = resultUrl;
+            } else if (data.payment_status === 'refunded') {
+                stopped = true;
+                notice.className = 'alert alert-info mt-4 mb-0';
+                notice.textContent = 'Khoản thanh toán của đơn hàng đã được hoàn.';
+            } else if (data.order_status === 'cancelled') {
+                stopped = true;
+                notice.className = 'alert alert-warning mt-4 mb-0';
+                notice.textContent = 'Đơn hàng đã bị hủy.';
+            }
+        } catch (error) {
+            // Giữ trang thanh toán dùng được khi kết nối tạm gián đoạn.
+        } finally {
+            inFlight = false;
+        }
+    }
+
+    checkStatus();
+    const timer = window.setInterval(() => {
+        if (stopped) {
+            window.clearInterval(timer);
+            return;
+        }
+        checkStatus();
+    }, 5000);
+})();
+</script>
 @endsection
