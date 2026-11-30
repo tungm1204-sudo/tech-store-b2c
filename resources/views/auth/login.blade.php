@@ -175,19 +175,6 @@
                 <p class="text-center small text-muted mt-4 mb-0">
                     Chưa có tài khoản? <a href="{{ route('register') }}" class="fw-semibold text-decoration-none">Đăng ký ngay</a>
                 </p>
-
-                @if(app()->environment('local') && Route::has('dev.login'))
-                    <div class="mt-4 pt-3 border-top">
-                        <div class="small text-muted text-center mb-2">
-                            <i class="bi bi-lightning-charge-fill text-warning me-1"></i>Đăng nhập nhanh kiểm thử (APP_ENV=local)
-                        </div>
-                        <div class="d-flex justify-content-center gap-2 flex-wrap">
-                            <a href="{{ route('dev.login', 'admin') }}" class="btn btn-sm btn-outline-dark rounded-pill px-3">Admin</a>
-                            <a href="{{ route('dev.login', 'staff') }}" class="btn btn-sm btn-outline-secondary rounded-pill px-3">Staff</a>
-                            <a href="{{ route('dev.login', 'customer') }}" class="btn btn-sm btn-outline-primary rounded-pill px-3">Customer</a>
-                        </div>
-                    </div>
-                @endif
             </div>
         </div>
     </div>
