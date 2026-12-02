@@ -293,7 +293,7 @@
                             <button class="btn btn-outline-secondary btn-sm rounded-3" type="button" data-bs-toggle="collapse" data-bs-target="#editAddr{{ $addr->id }}">
                                 <i class="bi bi-pencil me-1"></i>Sửa
                             </button>
-                            <form method="POST" action="{{ route('profile.addresses.destroy', $addr) }}" onsubmit="return confirm('Xóa địa chỉ này?')">
+                            <form method="POST" action="{{ route('profile.addresses.destroy', $addr) }}" data-confirm="Xóa địa chỉ này?">
                                 @csrf @method('DELETE')
                                 <button class="btn btn-outline-danger btn-sm rounded-3" type="submit" aria-label="Xóa địa chỉ">
                                     <i class="bi bi-trash"></i>
@@ -354,7 +354,7 @@
 @endsection
 
 @push('scripts')
-<script>
+<script nonce="{{ $cspNonce ?? '' }}">
     document.querySelectorAll('[data-ts-toggle-pwd]').forEach(function (btn) {
         btn.addEventListener('click', function () {
             var target = document.getElementById(btn.getAttribute('data-ts-toggle-pwd'));

@@ -74,7 +74,7 @@
         </div></div>
 
         @if($order->canCustomerCancel())
-            <form method="POST" action="{{ route('orders.cancel', $order) }}" onsubmit="return confirm('Bạn chắc chắn muốn hủy đơn này?')">
+            <form method="POST" action="{{ route('orders.cancel', $order) }}" data-confirm="Bạn chắc chắn muốn hủy đơn này?">
                 @csrf
                 <input type="text" name="reason" class="form-control form-control-sm mb-2" placeholder="Lý do hủy (không bắt buộc)" maxlength="255">
                 <button class="btn btn-outline-danger w-100"><i class="bi bi-x-circle me-1"></i>Hủy đơn hàng</button>

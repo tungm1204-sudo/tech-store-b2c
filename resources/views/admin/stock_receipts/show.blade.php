@@ -32,12 +32,12 @@
         @if($receipt->status === 'pending')
             <div class="d-grid gap-2">
                 @if(auth()->user()->isAdmin())
-                    <form method="POST" action="{{ route('admin.stock_receipts.approve', $receipt) }}" onsubmit="return confirm('Duyệt phiếu và cộng tồn kho?')">@csrf
+                    <form method="POST" action="{{ route('admin.stock_receipts.approve', $receipt) }}" data-confirm="Duyệt phiếu và cộng tồn kho?">@csrf
                         <button class="btn btn-success w-100"><i class="bi bi-check2-circle me-1"></i>Duyệt & cộng kho</button></form>
                 @else
                     <div class="alert alert-info small mb-0">Chờ Quản trị viên duyệt để cộng tồn kho.</div>
                 @endif
-                <form method="POST" action="{{ route('admin.stock_receipts.cancel', $receipt) }}" onsubmit="return confirm('Hủy phiếu này?')">@csrf
+                <form method="POST" action="{{ route('admin.stock_receipts.cancel', $receipt) }}" data-confirm="Hủy phiếu này?">@csrf
                     <button class="btn btn-outline-danger w-100">Hủy phiếu</button></form>
             </div>
         @endif

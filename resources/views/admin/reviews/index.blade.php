@@ -196,7 +196,7 @@
                             <i class="bi {{ $rv->is_approved ? 'bi-eye-slash' : 'bi-eye' }} me-1"></i>{{ $rv->is_approved ? 'Tạm ẩn' : 'Duyệt hiển thị' }}
                         </button>
                     </form>
-                    <form action="{{ ts_route('admin.reviews.destroy', $rv) }}" method="POST" onsubmit="return confirm('Xóa vĩnh viễn đánh giá này?')">
+                    <form action="{{ ts_route('admin.reviews.destroy', $rv) }}" method="POST" data-confirm="Xóa vĩnh viễn đánh giá này?">
                         @csrf @method('DELETE')
                         <button class="btn btn-sm btn-outline-danger rounded-3" title="Xóa vĩnh viễn">
                             <i class="bi bi-trash"></i>

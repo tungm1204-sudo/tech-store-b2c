@@ -79,7 +79,7 @@
                             </a>
                             @if ($product->is_active)
                                 <form method="POST" action="{{ route('admin.products.destroy', $product) }}" class="d-inline"
-                                      onsubmit="return confirm('Ẩn sản phẩm này khỏi trang khách?')">
+                                      data-confirm="Ẩn sản phẩm này khỏi trang khách?">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-sm btn-outline-secondary">

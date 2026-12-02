@@ -41,7 +41,7 @@
 @endsection
 
 @push('scripts')
-<script>
+<script nonce="{{ $cspNonce ?? '' }}">
 (function () {
     const wrap = document.getElementById('lines');
     function reindex() {

@@ -49,7 +49,7 @@
             @endif
         @endforeach
         <label for="catalogSortSelect" class="small text-muted text-nowrap fw-medium">Sắp xếp:</label>
-        <select id="catalogSortSelect" name="sort" class="form-select form-select-sm rounded-3" onchange="this.form.submit()">
+        <select id="catalogSortSelect" name="sort" class="form-select form-select-sm rounded-3" data-auto-submit="true">
             <option value="newest" @selected($sort === 'newest')>Nổi bật &amp; Mới nhất</option>
             <option value="bestseller" @selected($sort === 'bestseller')>Bán chạy nhất</option>
             <option value="price_asc" @selected($sort === 'price_asc')>Giá thấp đến cao</option>

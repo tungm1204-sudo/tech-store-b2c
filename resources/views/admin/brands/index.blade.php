@@ -40,7 +40,7 @@
                                 <i class="bi bi-pencil"></i> Sửa
                             </a>
                             <form method="POST" action="{{ route('admin.brands.destroy', $brand) }}" class="d-inline"
-                                  onsubmit="return confirm('Xóa thương hiệu này?')">
+                                  data-confirm="Xóa thương hiệu này?">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn btn-sm btn-outline-danger">

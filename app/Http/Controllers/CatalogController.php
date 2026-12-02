@@ -35,26 +35,35 @@ class CatalogController extends Controller
             ->withAvg('approvedReviews', 'rating')
             ->where('is_active', true);
 
-        $query->when($request->filled('q'), function ($q) use ($request) {
-            $kw = trim((string) $request->q);
-            $q->where(function ($sub) use ($kw) {
-                $sub->where('name', 'like', '%' . $kw . '%')
-                    ->orWhere('sku', 'like', '%' . $kw . '%')
-                    ->orWhere('cpu', 'like', '%' . $kw . '%');
-            });
-        });
+        $kw = null;
+        if ($request->filled('q') && is_string($request->q)) {
+            $kw = trim($request->q);
+            if ($kw !== '') {
+                $query->where(function ($sub) use ($kw) {
+                    $sub->where('name', 'like', '%' . $kw . '%')
+                        ->orWhere('sku', 'like', '%' . $kw . '%')
+                        ->orWhere('cpu', 'like', '%' . $kw . '%');
+                });
+            }
+        }
 
-        // Lọc theo giá hiệu lực để khớp với giá hiển thị
-        $query->when($request->filled('min'), function ($q) use ($request) {
-            $q->whereRaw(self::EFFECTIVE_PRICE_SQL . ' >= ?', [(float) $request->min]);
-        });
-        $query->when($request->filled('max'), function ($q) use ($request) {
-            $q->whereRaw(self::EFFECTIVE_PRICE_SQL . ' <= ?', [(float) $request->max]);
-        });
+        // Lọc theo giá hiệu lực để khớp với giá hiển thị (chỉ nhận số hợp lệ)
+        $minPrice = ($request->filled('min') && is_numeric($request->min)) ? (float) $request->min : null;
+        if ($minPrice !== null) {
+            $query->whereRaw(self::EFFECTIVE_PRICE_SQL . ' >= ?', [$minPrice]);
+        }
+        $maxPrice = ($request->filled('max') && is_numeric($request->max)) ? (float) $request->max : null;
+        if ($maxPrice !== null) {
+            $query->whereRaw(self::EFFECTIVE_PRICE_SQL . ' <= ?', [$maxPrice]);
+        }
 
-        $query->when($request->filled('brand'), function ($q) use ($request) {
-            $q->whereIn('brand_id', array_map('intval', (array) $request->brand));
-        });
+        $brandIds = array_values(array_map('intval', array_filter(
+            (array) $request->input('brand', []),
+            fn ($b) => is_string($b) || is_int($b) ? ctype_digit((string) $b) : false
+        )));
+        if (! empty($brandIds)) {
+            $query->whereIn('brand_id', $brandIds);
+        }
 
         // Hỗ trợ lọc danh mục bằng cả ID (từ form select) và slug (từ menu header ?category=laptop)
         $selectedCategoryId = null;
@@ -133,7 +142,22 @@ class CatalogController extends Controller
                 break;
         }
 
-        $products = $query->paginate(12)->withQueryString();
+        $validSort = in_array($sort, ['newest', 'price_asc', 'price_desc', 'bestseller'], true) ? $sort : 'newest';
+        $safeAppend = array_filter([
+            'q'        => ($kw !== null && $kw !== '') ? $kw : null,
+            'min'      => $minPrice,
+            'max'      => $maxPrice,
+            'brand'    => ! empty($brandIds) ? $brandIds : null,
+            'category' => ($request->filled('category') && is_string($request->category)) ? trim($request->category) : null,
+            'usage'    => (is_string($request->usage) && array_key_exists($request->usage, self::USAGE_OPTIONS)) ? $request->usage : null,
+            'ram'      => (is_string($request->ram) && in_array($request->ram, self::RAM_OPTIONS, true)) ? $request->ram : null,
+            'storage'  => (is_string($request->storage) && in_array($request->storage, self::STORAGE_OPTIONS, true)) ? $request->storage : null,
+            'ssd'      => $request->boolean('ssd') ? 1 : null,
+            'color'    => (is_string($request->color) && isset(self::COLOR_OPTIONS[$request->color])) ? $request->color : null,
+            'sort'     => $validSort !== 'newest' ? $validSort : null,
+        ], fn ($v) => $v !== null);
+
+        $products = $query->paginate(12)->appends($safeAppend);
         $brands = Brand::orderBy('name')->get();
         $categories = Category::orderBy('name')->get();
 

@@ -57,15 +57,23 @@ class ReviewService
             ];
         }
 
+        $rawStar = $request->query('star');
+        $validStar = (is_string($rawStar) && in_array($rawStar, ['1', '2', '3', '4', '5'], true))
+            ? (int) $rawStar
+            : null;
+
         $query = $product->approvedReviews()->with('user')->latest('updated_at');
-        if ($request->filled('star')) {
-            $query->where('rating', (int) $request->input('star'));
+        if ($validStar !== null) {
+            $query->where('rating', $validStar);
         }
         if ($request->boolean('verified_only')) {
             $query->where('is_verified_purchase', true);
         }
 
-        $reviews = $query->paginate(6, ['*'], 'review_page')->withQueryString();
+        $reviews = $query->paginate(6, ['*'], 'review_page')->appends(array_filter([
+            'star'          => $validStar,
+            'verified_only' => $request->boolean('verified_only') ? 1 : null,
+        ], fn ($v) => $v !== null));
 
         $myReview = Auth::check()
             ? Review::where('product_id', $product->id)->where('user_id', Auth::id())->first()
@@ -76,6 +84,7 @@ class ReviewService
             'avgRating'       => $avgRating,
             'ratingBreakdown' => $ratingBreakdown,
             'reviews'         => $reviews,
+            'currentStar'     => $validStar,
             'hasPurchased'    => $this->findDeliveredOrder(Auth::id(), $product) !== null,
             'myReview'        => $myReview,
         ];

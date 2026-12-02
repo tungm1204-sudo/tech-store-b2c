@@ -102,7 +102,7 @@
             </div>
 
             <input type="hidden" name="period" value="{{ $period }}">
-            <select name="year" class="form-select form-select-sm rounded-3" style="width:auto;" onchange="this.form.submit()">
+            <select name="year" class="form-select form-select-sm rounded-3" style="width:auto;" data-auto-submit="true">
                 @foreach($availableYears as $y)
                     <option value="{{ $y }}" @selected($selectedYear == $y)>Năm {{ $y }}</option>
                 @endforeach
@@ -390,7 +390,7 @@
 @endsection
 
 @push('scripts')
-<script>
+<script nonce="{{ $cspNonce ?? '' }}">
 Chart.defaults.font.family = "'Segoe UI', system-ui, -apple-system, sans-serif";
 Chart.defaults.color = '#64748b';
 

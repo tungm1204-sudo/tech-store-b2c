@@ -101,7 +101,7 @@
             <div class="card kpi-card"><div class="card-header bg-white fw-bold">Thao tác</div><div class="card-body d-grid gap-2">
                 @foreach($next as $to)
                     @if($to === 'cancelled')
-                        <form method="POST" action="{{ route('admin.orders.transition', $order) }}" onsubmit="return confirm('Từ chối / hủy đơn này? Tồn kho sẽ được hoàn lại tự động.')">
+                        <form method="POST" action="{{ route('admin.orders.transition', $order) }}" data-confirm="Từ chối / hủy đơn này? Tồn kho sẽ được hoàn lại tự động.">
                             @csrf
                             <input type="hidden" name="to" value="cancelled">
                             <input type="text" name="reason" list="decline-reasons" class="form-control form-control-sm mb-2" placeholder="Lý do từ chối / hủy (bắt buộc)" minlength="5" maxlength="255" required>

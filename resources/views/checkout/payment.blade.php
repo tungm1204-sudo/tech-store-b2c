@@ -198,7 +198,7 @@
                             <form action="{{ route('checkout.mock-paid', $order) }}" method="POST" class="mb-2">
                                 @csrf
                                 <button class="btn btn-success w-100 py-2 fw-semibold rounded-3"
-                                        onclick="return confirm('Đây là thao tác mô phỏng kiểm thử. Xác nhận đánh dấu đơn đã thanh toán?')">
+                                        data-confirm-click="Đây là thao tác mô phỏng kiểm thử. Xác nhận đánh dấu đơn đã thanh toán?">
                                     <i class="bi bi-check-circle me-1"></i>Mô phỏng xác nhận đã chuyển khoản
                                 </button>
                             </form>
@@ -221,7 +221,7 @@
 @endsection
 
 @push('scripts')
-<script>
+<script nonce="{{ $cspNonce ?? '' }}">
 (function () {
     // 1. Copy buttons
     document.querySelectorAll('[data-copy]').forEach(function (btn) {

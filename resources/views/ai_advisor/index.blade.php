@@ -287,7 +287,7 @@
 @endsection
 
 @push('scripts')
-<script>
+<script nonce="{{ $cspNonce ?? '' }}">
 document.addEventListener('DOMContentLoaded', function () {
     const slider = document.getElementById('budgetSlider');
     const input = document.getElementById('budgetInput');

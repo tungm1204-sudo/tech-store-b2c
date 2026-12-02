@@ -315,4 +315,70 @@ class SecurityAuditTest extends TestCase
             $this->assertStringContainsString('Require all denied', $content);
         }
     }
+
+    public function test_csp_script_src_uses_nonce_without_unsafe_inline_and_no_external_cdns(): void
+    {
+        $this->seedCatalog();
+
+        $res = $this->get('/')->assertOk();
+        $csp = (string) $res->headers->get('Content-Security-Policy');
+
+        $this->assertMatchesRegularExpression("/script-src\s+'self'\s+'nonce-[A-Za-z0-9+\/=]+'/", $csp);
+        $this->assertStringNotContainsString('cdn.jsdelivr.net', $res->getContent());
+        $this->assertStringNotContainsString('fonts.googleapis.com', $res->getContent());
+        $this->assertStringNotContainsString('fonts.gstatic.com', $res->getContent());
+    }
+
+    public function test_all_cookies_are_httponly_without_xsrf_token_cookie(): void
+    {
+        $this->seedCatalog();
+
+        $res = $this->get('/')->assertOk();
+        foreach ($res->headers->getCookies() as $cookie) {
+            $this->assertNotSame('XSRF-TOKEN', $cookie->getName());
+            $this->assertTrue($cookie->isHttpOnly(), "Cookie {$cookie->getName()} must be HttpOnly");
+        }
+    }
+
+    public function test_redirect_responses_have_empty_body_preventing_big_redirect(): void
+    {
+        $res = $this->get('/admin/dashboard');
+        $res->assertRedirect(route('login'));
+        $this->assertSame('', $res->getContent());
+    }
+
+    public function test_invalid_star_and_catalog_filters_resist_boolean_sqli_probing(): void
+    {
+        [$active] = $this->seedCatalog();
+        $customer = $this->createUser('customer', 'cust-sqli@example.com');
+
+        Review::create([
+            'product_id'  => $active->id,
+            'user_id'     => $customer->id,
+            'rating'      => 1,
+            'title'       => 'Đánh giá 1 sao thật',
+            'comment'     => 'Nội dung kiểm chứng bộ lọc sao hợp lệ.',
+            'is_approved' => true,
+        ]);
+        Review::create([
+            'product_id'  => $active->id,
+            'user_id'     => $this->createUser('customer', 'cust-sqli2@example.com')->id,
+            'rating'      => 5,
+            'title'       => 'Đánh giá 5 sao thật',
+            'comment'     => 'Sản phẩm chạy rất ổn định.',
+            'is_approved' => true,
+        ]);
+
+        // Hai payload dò boolean SQLi trên ?star= phải cho kết quả giống hệt nhau (không bị ép thành (int) 1)
+        $rTrue = $this->get('/products/' . $active->slug . "?star=" . urlencode("1' AND '1'='1' --"))->assertOk();
+        $rFalse = $this->get('/products/' . $active->slug . "?star=" . urlencode("1' AND '1'='2' --"))->assertOk();
+
+        $rTrue->assertSee('Đánh giá 5 sao thật');
+        $rFalse->assertSee('Đánh giá 5 sao thật');
+        $rTrue->assertDontSee("1' AND", false);
+
+        // Payload SQLi trên ?min= của /products bị bỏ qua thay vì ép thành (float) 1.0
+        $catSql = $this->get('/products?min=' . urlencode("1' AND '1'='1' --"))->assertOk();
+        $catSql->assertSee($active->name);
+    }
 }

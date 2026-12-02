@@ -56,7 +56,7 @@
                         <a href="{{ route('admin.coupons.edit', $c) }}" class="btn btn-sm btn-outline-primary">
                             <i class="bi bi-pencil me-1"></i>Sửa
                         </a>
-                        <form action="{{ route('admin.coupons.destroy', $c) }}" method="POST" class="d-inline" onsubmit="return confirm('Xóa mã {{ $c->code }}?')">
+                        <form action="{{ route('admin.coupons.destroy', $c) }}" method="POST" class="d-inline" data-confirm="Xóa mã {{ $c->code }}?">
                             @csrf @method('DELETE')
                             <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash me-1"></i>Xóa</button>
                         </form>

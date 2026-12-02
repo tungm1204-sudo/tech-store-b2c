@@ -12,6 +12,9 @@ class SecurityHeadersMiddleware
 {
     public function handle(Request $request, Closure $next)
     {
+        $nonce = base64_encode(random_bytes(16));
+        view()->share('cspNonce', $nonce);
+
         $response = $next($request);
 
         $response->headers->remove('X-Powered-By');
@@ -28,10 +31,11 @@ class SecurityHeadersMiddleware
         $response->headers->set('Cross-Origin-Resource-Policy', 'same-origin');
         $response->headers->set(
             'Content-Security-Policy',
-            "default-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com; " .
+            "default-src 'self'; " .
             "img-src 'self' data: https://img.vietqr.io https://api.qrserver.com; " .
-            "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; " .
-            "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; " .
+            "font-src 'self'; " .
+            "style-src 'self' 'unsafe-inline'; " .
+            "script-src 'self' 'nonce-{$nonce}'; " .
             "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self';"
         );
 
@@ -42,6 +46,10 @@ class SecurityHeadersMiddleware
         if ($request->is('admin*', 'profile*', 'orders*', 'checkout*', 'warranties*', 'api/v1/stats', 'api/v1/orders/*')) {
             $response->headers->set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
             $response->headers->set('Pragma', 'no-cache');
+        }
+
+        if ($response instanceof \Symfony\Component\HttpFoundation\RedirectResponse) {
+            $response->setContent('');
         }
 
         return $response;

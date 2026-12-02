@@ -299,7 +299,7 @@
 @endsection
 
 @push('scripts')
-<script>
+<script nonce="{{ $cspNonce ?? '' }}">
 document.addEventListener('DOMContentLoaded', function () {
     const mainImg = document.getElementById('mainProductImg');
     document.querySelectorAll('[data-pdp-thumb]').forEach(function (btn) {

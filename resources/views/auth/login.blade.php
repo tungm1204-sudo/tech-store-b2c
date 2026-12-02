@@ -182,7 +182,7 @@
 @endsection
 
 @push('scripts')
-<script>
+<script nonce="{{ $cspNonce ?? '' }}">
     document.querySelectorAll('[data-ts-toggle-pwd]').forEach(function (btn) {
         btn.addEventListener('click', function () {
             var target = document.getElementById(btn.getAttribute('data-ts-toggle-pwd'));

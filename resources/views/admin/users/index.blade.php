@@ -283,7 +283,7 @@
                     <td class="text-end">
                         @if(! $isSelf)
                             <form method="POST" action="{{ route('admin.users.toggle_status', $u) }}" class="d-inline"
-                                  onsubmit="return confirm('{{ $u->is_active ? 'Khóa' : 'Mở khóa' }} tài khoản {{ $u->email }}?')">
+                                  data-confirm="{{ $u->is_active ? 'Khóa' : 'Mở khóa' }} tài khoản {{ $u->email }}?">
                                 @csrf @method('PATCH')
                                 <button class="btn btn-sm rounded-3 {{ $u->is_active ? 'btn-outline-danger' : 'btn-outline-success' }}" type="submit">
                                     <i class="bi {{ $u->is_active ? 'bi-lock' : 'bi-unlock' }} me-1"></i>{{ $u->is_active ? 'Khóa' : 'Mở khóa' }}

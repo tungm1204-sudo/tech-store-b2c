@@ -5,7 +5,7 @@
 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
     <h3 class="fw-bold mb-0"><i class="bi bi-bag-check text-primary me-2"></i>Đơn hàng của tôi</h3>
     <form method="GET" class="d-flex gap-2">
-        <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+        <select name="status" class="form-select form-select-sm" data-auto-submit="true">
             <option value="">Tất cả trạng thái</option>
             @foreach($statuses as $key => $label)
                 <option value="{{ $key }}" @selected(request('status') === $key)>{{ $label }}</option>

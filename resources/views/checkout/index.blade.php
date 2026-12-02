@@ -115,7 +115,7 @@
 @endsection
 
 @push('scripts')
-<script>
+<script nonce="{{ $cspNonce ?? '' }}">
 document.addEventListener('DOMContentLoaded', function () {
     const select = document.getElementById('savedAddress');
     if (!select) return;

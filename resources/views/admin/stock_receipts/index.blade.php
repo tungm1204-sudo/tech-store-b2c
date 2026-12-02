@@ -23,7 +23,7 @@
 <div class="card kpi-card p-3 p-md-4">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <form method="GET" class="d-flex align-items-center gap-2">
-            <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+            <select name="status" class="form-select form-select-sm" data-auto-submit="true">
                 <option value="">Tất cả trạng thái</option>
                 <option value="pending" @selected(request('status') === 'pending')>Chờ duyệt</option>
                 <option value="approved" @selected(request('status') === 'approved')>Đã duyệt</option>

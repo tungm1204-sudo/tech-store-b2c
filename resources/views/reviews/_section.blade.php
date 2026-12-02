@@ -7,7 +7,7 @@
     $rs = app(\App\Services\ReviewService::class)->sectionData($product, request());
     $baseUrl = url()->current();
     $mine = $rs['myReview'];
-    $currentStar = request()->filled('star') ? (int) request('star') : null;
+    $currentStar = $rs['currentStar'] ?? null;
     $verifiedOnly = request()->boolean('verified_only');
     $hasFilter = $currentStar !== null || $verifiedOnly;
     $verifiedTotal = $product->approvedReviews()->where('is_verified_purchase', true)->count();
@@ -402,7 +402,7 @@
                     </div>
 
                     @if(auth()->check() && ((int) auth()->id() === (int) $rv->user_id || auth()->user()->isStaffOrAdmin()))
-                        <form action="{{ route('reviews.destroy', $rv) }}" method="POST" onsubmit="return confirm('Xóa đánh giá này?')">
+                        <form action="{{ route('reviews.destroy', $rv) }}" method="POST" data-confirm="Xóa đánh giá này?">
                             @csrf @method('DELETE')
                             <button class="btn btn-outline-danger btn-sm rounded-3" title="Xóa đánh giá">
                                 <i class="bi bi-trash"></i>
@@ -468,7 +468,7 @@
 
 @once
 @push('scripts')
-<script>
+<script nonce="{{ $cspNonce ?? '' }}">
 document.addEventListener('DOMContentLoaded', function () {
     const ratingInput = document.getElementById('tsRatingValue');
     const ratingText = document.getElementById('tsRatingText');
