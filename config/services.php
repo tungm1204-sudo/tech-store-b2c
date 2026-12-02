@@ -34,8 +34,8 @@ return [
     // VietQR Quick Link: tạo QR theo đúng số tiền và mã đơn.
     // Cấu hình tài khoản nhận tiền trong file .env của môi trường chạy.
     'vietqr' => [
-        'bank_id' => env('VIETQR_BANK_ID'),
-        'account_no' => env('VIETQR_ACCOUNT_NO'),
-        'account_name' => env('VIETQR_ACCOUNT_NAME'),
+        'bank_id' => env('VIETQR_BANK_ID', 'MB'),
+        'account_no' => env('VIETQR_ACCOUNT_NO', '0123456789'),
+        'account_name' => env('VIETQR_ACCOUNT_NAME', 'TECHSTORE B2C DEMO'),
     ],
 ];

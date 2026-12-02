@@ -5,53 +5,155 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'TechStore B2C - Cửa hàng Thiết bị Công nghệ Chính hãng')</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
         :root {
-            --ts-navy: #0f172a;
+            --ts-navy: #0b1220;
             --ts-blue: #2563eb;
+            --ts-primary: #2563eb;
             --ts-accent: #0ea5e9;
-            --ts-bg: #f8fafc;
+            --ts-price: #e11d48;
+            --ts-bg: #f5f7fb;
+            --ts-surface: #ffffff;
+            --ts-border: #e2e8f0;
         }
         body {
             background-color: var(--ts-bg);
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            color: #1e293b;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: #0f172a;
+        }
+        h1, h2, h3, h4, h5, h6, .ts-display-font {
+            font-family: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, sans-serif;
+        }
+        .ts-tabular {
+            font-variant-numeric: tabular-nums;
         }
         .ts-topbar {
             background: #020617;
             color: #cbd5e1;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
         }
         .ts-navbar {
-            background: rgba(15, 23, 42, 0.97);
-            backdrop-filter: blur(8px);
+            background: rgba(11, 18, 32, 0.94);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.14);
         }
-        .product-card {
-            border: 1px solid #e2e8f0;
-            border-radius: 14px;
-            transition: transform .18s ease, box-shadow .18s ease;
+        .ts-nav-search .form-control {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            color: #ffffff;
+            border-radius: 999px 0 0 999px;
+            padding-left: 16px;
+        }
+        .ts-nav-search .form-control:focus {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: #38bdf8;
+            box-shadow: none;
+            color: #ffffff;
+        }
+        .ts-nav-search .btn {
+            border-radius: 0 999px 999px 0;
+            padding-left: 14px;
+            padding-right: 16px;
+        }
+        .ts-nav-ai-pill {
+            background: rgba(250, 204, 21, 0.14);
+            border: 1px solid rgba(250, 204, 21, 0.32);
+            color: #fde047 !important;
+            border-radius: 999px;
+            padding: 5px 13px !important;
+            transition: background-color 0.15s ease;
+        }
+        .ts-nav-ai-pill:hover {
+            background: rgba(250, 204, 21, 0.24);
+        }
+        .product-card,
+        .ts-product-card {
+            border: 1px solid var(--ts-border);
+            border-radius: 18px;
+            transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
             overflow: hidden;
-            background: #fff;
+            background: var(--ts-surface);
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
         }
-        .product-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+        .product-card:hover,
+        .ts-product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 36px rgba(15, 23, 42, 0.1);
             border-color: #93c5fd;
+        }
+        .ts-product-stage {
+            position: relative;
+            background: #f8fafc;
+            height: 204px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            overflow: hidden;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .ts-product-img {
+            max-height: 172px;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+            border-radius: 10px;
+            transition: transform .28s ease;
+        }
+        .ts-product-card:hover .ts-product-img {
+            transform: scale(1.05);
+        }
+        .ts-product-badge-discount {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            box-shadow: 0 4px 10px rgba(225, 29, 72, 0.25);
+        }
+        .ts-product-badge-installment {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.94);
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+            font-size: 0.68rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+        .ts-text-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 2.65em;
         }
         .spec-pill {
             background: #f1f5f9;
             color: #334155;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
+            font-weight: 500;
             padding: 3px 8px;
-            border-radius: 6px;
+            border-radius: 7px;
             display: inline-block;
-            margin: 2px 2px 2px 0;
+            margin: 2px 3px 2px 0;
         }
         .ts-hero {
-            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0ea5e9 100%);
-            border-radius: 20px;
+            background: linear-gradient(135deg, #0b1220 0%, #1e3a8a 55%, #0ea5e9 100%);
+            border-radius: 22px;
             color: #fff;
         }
         .ts-navbar input.form-control::placeholder {
@@ -122,22 +224,22 @@
                             @endforeach
                         </ul>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-warning fw-semibold" href="{{ ts_route('ai_advisor.index') }}">
+                    <li class="nav-item ms-lg-1">
+                        <a class="nav-link ts-nav-ai-pill fw-semibold" href="{{ ts_route('ai_advisor.index') }}">
                             <i class="bi bi-stars me-1"></i>{{ __('shop.ai_advisor') }}
                         </a>
                     </li>
                 </ul>
 
-                <form action="{{ ts_route('products.index') }}" method="GET" class="d-flex me-lg-3 my-2 my-lg-0" role="search">
+                <form action="{{ ts_route('products.index') }}" method="GET" class="d-flex me-lg-3 my-2 my-lg-0 ts-nav-search" role="search">
                     <div class="input-group input-group-sm">
-                        <input type="text" name="q" value="{{ request('q') }}" class="form-control bg-dark text-white border-secondary" placeholder="{{ __('shop.search_hint') }}">
-                        <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i></button>
+                        <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="{{ __('shop.search_hint') }}">
+                        <button class="btn btn-primary" type="submit" aria-label="Tìm kiếm"><i class="bi bi-search"></i></button>
                     </div>
                 </form>
 
                 <div class="d-flex align-items-center gap-2">
-                    <a href="{{ ts_route('cart.index') }}" class="btn btn-outline-light btn-sm position-relative">
+                    <a href="{{ ts_route('cart.index') }}" class="btn btn-outline-light btn-sm position-relative rounded-pill px-3">
                         <i class="bi bi-cart3 me-1"></i>{{ __('shop.cart') }}
                         @if($cartCount > 0)
                             <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">{{ $cartCount }}</span>

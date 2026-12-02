@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Support\Facades\Schema;
@@ -14,13 +15,23 @@ class HomeController extends Controller
     public function index()
     {
         $categories = collect();
+        $brands = collect();
         $categoryThumbs = [];
         $sections = [];
+        $heroDeal = null;
 
         if (Schema::hasTable('categories')) {
             $categories = Category::query()
                 ->withCount(['products' => fn ($q) => $q->where('is_active', true)])
                 ->orderBy('name')
+                ->get();
+        }
+
+        if (Schema::hasTable('brands')) {
+            $brands = Brand::query()
+                ->withCount(['products' => fn ($q) => $q->where('is_active', true)])
+                ->having('products_count', '>', 0)
+                ->orderByDesc('products_count')
                 ->get();
         }
 
@@ -41,7 +52,10 @@ class HomeController extends Controller
                     : $fallbackThumbs->get($category->id);
             }
 
-            $base = Product::with('brand')->where('is_active', true);
+            $base = Product::with(['brand', 'category'])
+                ->withCount('approvedReviews')
+                ->withAvg('approvedReviews', 'rating')
+                ->where('is_active', true);
 
             // Giảm giá sâu nhất: tỷ lệ (giá gốc - giá khuyến mãi) / giá gốc lớn nhất
             $topDiscount = (clone $base)
@@ -55,14 +69,16 @@ class HomeController extends Controller
             $bestSellers = (clone $base)->orderByDesc('sold_count')->take(4)->get();
             $featured = (clone $base)->where('is_featured', true)->take(4)->get();
 
+            $heroDeal = $topDiscount->first();
+
             $sections = [
-                ['title' => 'Giảm giá sâu', 'items' => $topDiscount],
-                ['title' => 'Mua nhiều nhất', 'items' => $bestSellers],
-                ['title' => 'Sản phẩm nổi bật', 'items' => $featured],
+                ['title' => 'Giảm giá sâu', 'subtitle' => 'Ưu đãi tốt nhất hôm nay', 'icon' => 'bi-lightning-charge-fill text-danger', 'query' => ['sort' => 'newest'], 'items' => $topDiscount],
+                ['title' => 'Mua nhiều nhất', 'subtitle' => 'Được khách hàng tin chọn nhiều', 'icon' => 'bi-fire text-warning', 'query' => ['sort' => 'bestseller'], 'items' => $bestSellers],
+                ['title' => 'Sản phẩm nổi bật', 'subtitle' => 'Flagship hiệu năng & thiết kế đỉnh cao', 'icon' => 'bi-award-fill text-primary', 'query' => [], 'items' => $featured],
             ];
         }
 
-        return view('home', compact('categories', 'categoryThumbs', 'sections'));
+        return view('home', compact('categories', 'categoryThumbs', 'sections', 'brands', 'heroDeal'));
     }
 
     public function switchLocale(string $locale)

@@ -33,7 +33,7 @@
                 <div class="d-flex justify-content-between mb-2"><span class="text-secondary">Phương thức</span><strong>{{ $order->payment_method === 'cod' ? 'Thanh toán khi nhận hàng' : 'Chuyển khoản VietQR' }}</strong></div>
                 <div class="d-flex justify-content-between mb-2"><span class="text-secondary">Thanh toán</span><strong>{{ ['paid' => 'Đã thanh toán', 'refunded' => 'Đã hoàn tiền', 'unpaid' => 'Chưa thanh toán'][$order->payment_status] ?? $order->payment_status }}</strong></div>
                 <hr>
-                <div class="d-flex justify-content-between"><span class="fw-semibold">Tổng tiền</span><strong class="fs-4 text-primary">{{ $money($order->total_amount) }}</strong></div>
+                <div class="d-flex justify-content-between"><span class="fw-semibold">Tổng tiền</span><strong class="fs-4 text-danger">{{ $money($order->total_amount) }}</strong></div>
             </div>
             <div class="d-flex flex-wrap gap-2 justify-content-center">
                 @if($order->payment_method === 'qr_transfer' && $order->payment_status === 'unpaid' && $order->status !== 'cancelled')

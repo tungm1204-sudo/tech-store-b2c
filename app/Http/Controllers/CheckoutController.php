@@ -301,8 +301,9 @@ class CheckoutController extends Controller
         }
 
         $qrUrl = $vietQr->imageUrl($order);
+        $bankInfo = $vietQr->bankDetails($order);
 
-        return view('checkout.payment', compact('order', 'qrUrl'));
+        return view('checkout.payment', compact('order', 'qrUrl', 'bankInfo'));
     }
 
     /** Poll trạng thái thanh toán cho trang QR; không tự xác minh giao dịch ngân hàng. */

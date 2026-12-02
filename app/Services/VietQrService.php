@@ -10,11 +10,23 @@ use App\Models\Order;
  */
 class VietQrService
 {
+    private const BANK_NAMES = [
+        'MB'   => 'MB Bank (Ngân hàng Quân Đội)',
+        'VCB'  => 'Vietcombank',
+        'TCB'  => 'Techcombank',
+        'BIDV' => 'BIDV',
+        'ICB'  => 'VietinBank',
+        'ACB'  => 'ACB (Á Châu)',
+        'TPB'  => 'TPBank',
+        'VPB'  => 'VPBank',
+    ];
+
     public function imageUrl(Order $order): ?string
     {
-        $bankId = trim((string) config('services.vietqr.bank_id'));
-        $accountNo = trim((string) config('services.vietqr.account_no'));
-        $accountName = trim((string) config('services.vietqr.account_name'));
+        $details = $this->bankDetails($order);
+        $bankId = $details['bank_id'];
+        $accountNo = $details['account_no'];
+        $accountName = $details['account_name'];
 
         if ($bankId === '' || $accountNo === '') {
             return null;
@@ -28,10 +40,9 @@ class VietQrService
             return null;
         }
 
-        $memo = 'TECHSTORE ' . $order->order_code;
         $query = [
-            'amount' => (int) round((float) $order->total_amount),
-            'addInfo' => $memo,
+            'amount' => $details['amount'],
+            'addInfo' => $details['memo'],
         ];
 
         if ($accountName !== '') {
@@ -40,6 +51,25 @@ class VietQrService
 
         return 'https://img.vietqr.io/image/' . rawurlencode($bankId) . '-' .
             rawurlencode($accountNo) . '-compact2.svg?' . http_build_query($query);
+    }
+
+    /**
+     * @return array{bank_id:string,bank_name:string,account_no:string,account_name:string,amount:int,memo:string}
+     */
+    public function bankDetails(Order $order): array
+    {
+        $bankId = strtoupper(trim((string) config('services.vietqr.bank_id')));
+        $accountNo = trim((string) config('services.vietqr.account_no'));
+        $accountName = trim((string) config('services.vietqr.account_name'));
+
+        return [
+            'bank_id'      => $bankId,
+            'bank_name'    => self::BANK_NAMES[$bankId] ?? ($bankId !== '' ? $bankId : 'Chưa cấu hình'),
+            'account_no'   => $accountNo,
+            'account_name' => $accountName !== '' ? $accountName : 'TECHSTORE B2C',
+            'amount'       => (int) round((float) $order->total_amount),
+            'memo'         => 'TECHSTORE ' . $order->order_code,
+        ];
     }
 
     public function isConfigured(): bool

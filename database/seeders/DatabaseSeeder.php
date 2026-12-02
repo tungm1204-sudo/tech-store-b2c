@@ -46,7 +46,7 @@ class DatabaseSeeder extends Seeder
 
         // 1. Tài khoản 5 thành viên trong nhóm + Tài khoản demo chuẩn
         $tu = User::create([
-            'name' => 'Nguyễn Minh Tự (Nhóm trưởng Kỹ thuật - 20232059)',
+            'name' => 'Nguyễn Minh Tự',
             'email' => 'tu@techstore.vn',
             'password' => $pwd,
             'phone' => '0912345678',
@@ -181,6 +181,7 @@ class DatabaseSeeder extends Seeder
         $bLenovo   = Brand::create(['name' => 'Lenovo', 'slug' => 'lenovo', 'country' => 'Trung Quốc']);
         $bLogitech = Brand::create(['name' => 'Logitech', 'slug' => 'logitech', 'country' => 'Thụy Sĩ']);
         $bXiaomi   = Brand::create(['name' => 'Xiaomi', 'slug' => 'xiaomi', 'country' => 'Trung Quốc']);
+        $bKeychron = Brand::create(['name' => 'Keychron', 'slug' => 'keychron', 'country' => 'Hồng Kông']);
 
         // 3. 16 Sản phẩm Tech Gadgets chi tiết (Tuyến)
         $catalogData = [
@@ -192,7 +193,7 @@ class DatabaseSeeder extends Seeder
                 'price' => 49990000, 'sale_price' => 46490000, 'stock_quantity' => 14, 'sold_count' => 28, 'warranty_months' => 12,
                 'cpu' => 'Apple M3 Pro 11-core', 'ram' => '18GB', 'rom' => '512GB SSD', 'gpu' => 'Apple 14-core GPU',
                 'screen' => '14.2" Liquid Retina XDR 120Hz', 'battery' => '72.4Wh (18 giờ)', 'usage_type' => 'do-hoa',
-                'thumbnail' => '/images/products/macbook-pro-14-m3.svg', 'is_featured' => true,
+                'thumbnail' => '/images/products/macbook-pro-14-m3.jpg', 'is_featured' => true,
                 'variants' => [['18GB / 512GB Space Black', 'BLK-512', 0, 8], ['36GB / 1TB Silver', 'SLV-1TB', 9000000, 6]],
             ],
             [
@@ -203,7 +204,7 @@ class DatabaseSeeder extends Seeder
                 'price' => 38990000, 'sale_price' => 34990000, 'stock_quantity' => 11, 'sold_count' => 35, 'warranty_months' => 24,
                 'cpu' => 'Intel Core i7-13650HX', 'ram' => '16GB', 'rom' => '512GB NVMe', 'gpu' => 'NVIDIA RTX 4060 8GB',
                 'screen' => '16.0" FHD+ IPS 165Hz', 'battery' => '90Wh', 'usage_type' => 'gaming',
-                'thumbnail' => '/images/products/asus-rog-strix-g16.svg', 'is_featured' => true,
+                'thumbnail' => '/images/products/asus-rog-strix-g16.jpg', 'is_featured' => true,
                 'variants' => [['16GB DDR5 / 512GB', '16-512', 0, 7], ['32GB DDR5 / 1TB', '32-1TB', 3500000, 4]],
             ],
             [
@@ -214,7 +215,7 @@ class DatabaseSeeder extends Seeder
                 'price' => 42990000, 'sale_price' => 39490000, 'stock_quantity' => 3, 'sold_count' => 16, 'warranty_months' => 12,
                 'cpu' => 'Intel Core i7-1360P', 'ram' => '16GB', 'rom' => '512GB SSD', 'gpu' => 'Intel Iris Xe Graphics',
                 'screen' => '13.4" OLED 3.5K Touch', 'battery' => '55Wh (12 giờ)', 'usage_type' => 'van-phong',
-                'thumbnail' => '/images/products/dell-xps-13-plus.svg', 'is_featured' => true,
+                'thumbnail' => '/images/products/dell-xps-13-plus.png', 'is_featured' => true,
                 'variants' => [['16GB / 512GB Platinum', 'PLT', 0, 3]],
             ],
             [
@@ -225,7 +226,7 @@ class DatabaseSeeder extends Seeder
                 'price' => 44500000, 'sale_price' => null, 'stock_quantity' => 8, 'sold_count' => 19, 'warranty_months' => 36,
                 'cpu' => 'Intel Core i7-1365U vPro', 'ram' => '32GB', 'rom' => '1TB Gen4 SSD', 'gpu' => 'Intel Iris Xe',
                 'screen' => '14.0" 2.8K OLED Anti-glare', 'battery' => '57Wh', 'usage_type' => 'van-phong',
-                'thumbnail' => '/images/products/thinkpad-x1-carbon.svg', 'is_featured' => false,
+                'thumbnail' => '/images/products/thinkpad-x1-carbon.jpg', 'is_featured' => false,
                 'variants' => [['32GB / 1TB Matte Black', '32-1TB', 0, 8]],
             ],
             [
@@ -236,7 +237,7 @@ class DatabaseSeeder extends Seeder
                 'price' => 18990000, 'sale_price' => 16490000, 'stock_quantity' => 24, 'sold_count' => 52, 'warranty_months' => 24,
                 'cpu' => 'AMD Ryzen 7 7730U', 'ram' => '16GB', 'rom' => '512GB SSD', 'gpu' => 'AMD Radeon Graphics',
                 'screen' => '15.6" FHD OLED 600 nits', 'battery' => '50Wh', 'usage_type' => 'van-phong',
-                'thumbnail' => '/images/products/asus-vivobook-15.svg', 'is_featured' => false,
+                'thumbnail' => '/images/products/asus-vivobook-15.jpg', 'is_featured' => false,
                 'variants' => [['16GB / 512GB Indie Black', '16-512', 0, 24]],
             ],
             [
@@ -247,7 +248,7 @@ class DatabaseSeeder extends Seeder
                 'price' => 34990000, 'sale_price' => 32990000, 'stock_quantity' => 18, 'sold_count' => 64, 'warranty_months' => 12,
                 'cpu' => 'Apple A18 Pro 6-core', 'ram' => '8GB', 'rom' => '256GB', 'gpu' => 'Apple 6-core GPU',
                 'screen' => '6.9" LTPO OLED 120Hz', 'battery' => '4685 mAh', 'usage_type' => 'do-hoa',
-                'thumbnail' => '/images/products/iphone-16-pro-max.svg', 'is_featured' => true,
+                'thumbnail' => '/images/products/iphone-16-pro-max.png', 'is_featured' => true,
                 'variants' => [['256GB Titan Sa Mạc', '256-DES', 0, 10], ['512GB Titan Đen', '512-BLK', 5500000, 8]],
             ],
             [
@@ -258,7 +259,7 @@ class DatabaseSeeder extends Seeder
                 'price' => 31990000, 'sale_price' => 27490000, 'stock_quantity' => 15, 'sold_count' => 41, 'warranty_months' => 12,
                 'cpu' => 'Snapdragon 8 Gen 3', 'ram' => '12GB', 'rom' => '256GB', 'gpu' => 'Adreno 750',
                 'screen' => '6.8" Dynamic AMOLED 2X QHD+', 'battery' => '5000 mAh', 'usage_type' => 'gaming',
-                'thumbnail' => '/images/products/galaxy-s24-ultra.svg', 'is_featured' => true,
+                'thumbnail' => '/images/products/galaxy-s24-ultra.jpg', 'is_featured' => true,
                 'variants' => [['12GB / 256GB Titan Xám', '256-GRY', 0, 9], ['12GB / 512GB Titan Đen', '512-BLK', 3500000, 6]],
             ],
             [
@@ -269,7 +270,7 @@ class DatabaseSeeder extends Seeder
                 'price' => 29990000, 'sale_price' => 26990000, 'stock_quantity' => 4, 'sold_count' => 15, 'warranty_months' => 18,
                 'cpu' => 'Snapdragon 8 Gen 3', 'ram' => '16GB', 'rom' => '512GB', 'gpu' => 'Adreno 750',
                 'screen' => '6.73" AMOLED LTPO 120Hz', 'battery' => '5000 mAh', 'usage_type' => 'do-hoa',
-                'thumbnail' => '/images/products/xiaomi-14-ultra.svg', 'is_featured' => false,
+                'thumbnail' => '/images/products/xiaomi-14-ultra.jpg', 'is_featured' => false,
                 'variants' => [['16GB / 512GB Đen Da', '512-BLK', 0, 4]],
             ],
             [
@@ -280,7 +281,7 @@ class DatabaseSeeder extends Seeder
                 'price' => 21990000, 'sale_price' => 19490000, 'stock_quantity' => 22, 'sold_count' => 47, 'warranty_months' => 12,
                 'cpu' => 'Apple A16 Bionic', 'ram' => '6GB', 'rom' => '128GB', 'gpu' => 'Apple 5-core GPU',
                 'screen' => '6.1" Super Retina XDR', 'battery' => '3349 mAh', 'usage_type' => 'van-phong',
-                'thumbnail' => '/images/products/iphone-15.svg', 'is_featured' => false,
+                'thumbnail' => '/images/products/iphone-15.jpg', 'is_featured' => false,
                 'variants' => [['128GB Hồng', '128-PNK', 0, 12], ['128GB Xanh', '128-BLU', 0, 10]],
             ],
             [
@@ -291,7 +292,7 @@ class DatabaseSeeder extends Seeder
                 'price' => 28990000, 'sale_price' => 27490000, 'stock_quantity' => 9, 'sold_count' => 21, 'warranty_months' => 12,
                 'cpu' => 'Apple M4 9-core', 'ram' => '8GB', 'rom' => '256GB', 'gpu' => 'Apple 10-core GPU',
                 'screen' => '11.0" Tandem OLED 120Hz', 'battery' => '31.29Wh', 'usage_type' => 'do-hoa',
-                'thumbnail' => '/images/products/ipad-pro-m4.svg', 'is_featured' => true,
+                'thumbnail' => '/images/products/ipad-pro-m4.jpg', 'is_featured' => true,
                 'variants' => [['256GB Space Black', '256-BLK', 0, 9]],
             ],
             [
@@ -302,7 +303,7 @@ class DatabaseSeeder extends Seeder
                 'price' => 19990000, 'sale_price' => 16990000, 'stock_quantity' => 12, 'sold_count' => 24, 'warranty_months' => 12,
                 'cpu' => 'Snapdragon 8 Gen 2', 'ram' => '8GB', 'rom' => '128GB', 'gpu' => 'Adreno 740',
                 'screen' => '11.0" Dynamic AMOLED 2X 120Hz', 'battery' => '8400 mAh', 'usage_type' => 'van-phong',
-                'thumbnail' => '/images/products/galaxy-tab-s9.svg', 'is_featured' => false,
+                'thumbnail' => '/images/products/galaxy-tab-s9.png', 'is_featured' => false,
                 'variants' => [['8GB / 128GB Đen Graphite', '128-BLK', 0, 12]],
             ],
             [
@@ -313,7 +314,7 @@ class DatabaseSeeder extends Seeder
                 'price' => 9490000, 'sale_price' => 8490000, 'stock_quantity' => 19, 'sold_count' => 38, 'warranty_months' => 18,
                 'cpu' => 'Snapdragon 870', 'ram' => '8GB', 'rom' => '256GB', 'gpu' => 'Adreno 650',
                 'screen' => '11.0" WQHD+ IPS 144Hz', 'battery' => '8840 mAh', 'usage_type' => 'gaming',
-                'thumbnail' => '/images/products/xiaomi-pad-6.svg', 'is_featured' => false,
+                'thumbnail' => '/images/products/xiaomi-pad-6.jpg', 'is_featured' => false,
                 'variants' => [['8GB / 256GB Xám Gravity', '256-GRY', 0, 19]],
             ],
             [
@@ -324,7 +325,7 @@ class DatabaseSeeder extends Seeder
                 'price' => 8490000, 'sale_price' => 7290000, 'stock_quantity' => 2, 'sold_count' => 45, 'warranty_months' => 12,
                 'cpu' => 'Integrated Processor V1 + QN1', 'ram' => 'N/A', 'rom' => 'LDAC / Bluetooth 5.2', 'gpu' => '30mm Driver',
                 'screen' => 'Touch Sensor Earcup', 'battery' => '30 giờ (Sạc nhanh PD)', 'usage_type' => 'van-phong',
-                'thumbnail' => '/images/products/sony-wh1000xm5.svg', 'is_featured' => true,
+                'thumbnail' => '/images/products/sony-wh1000xm5.jpg', 'is_featured' => true,
                 'variants' => [['Đen Matte Black', 'BLK', 0, 2]],
             ],
             [
@@ -335,7 +336,7 @@ class DatabaseSeeder extends Seeder
                 'price' => 3690000, 'sale_price' => 3190000, 'stock_quantity' => 26, 'sold_count' => 58, 'warranty_months' => 24,
                 'cpu' => 'HERO 2 Sensor (32K DPI)', 'ram' => 'Onboard Memory', 'rom' => '4KHz Lightspeed', 'gpu' => 'Lightforce Hybrid Switch',
                 'screen' => 'Zero-additive PTFE Feet', 'battery' => '95 giờ liên tục', 'usage_type' => 'gaming',
-                'thumbnail' => '/images/products/logitech-gpro-x2.svg', 'is_featured' => false,
+                'thumbnail' => '/images/products/logitech-gpro-x2.jpg', 'is_featured' => false,
                 'variants' => [['Đen', 'BLK', 0, 14], ['Trắng', 'WHT', 0, 12]],
             ],
             [
@@ -346,18 +347,18 @@ class DatabaseSeeder extends Seeder
                 'price' => 6190000, 'sale_price' => 5490000, 'stock_quantity' => 30, 'sold_count' => 72, 'warranty_months' => 12,
                 'cpu' => 'Apple H2 Audio Chip', 'ram' => 'N/A', 'rom' => 'Bluetooth 5.3 + U1', 'gpu' => 'Adaptive Transparency',
                 'screen' => 'Force Touch Stem', 'battery' => '6 giờ (30 giờ kèm hộp)', 'usage_type' => 'van-phong',
-                'thumbnail' => '/images/products/airpods-pro-2.svg', 'is_featured' => false,
+                'thumbnail' => '/images/products/airpods-pro-2.jpg', 'is_featured' => false,
                 'variants' => [['Trắng MagSafe USB-C', 'WHT', 0, 30]],
             ],
             [
-                'category_id' => $catGear->id, 'brand_id' => $bLogitech->id, 'sku' => 'ACC-KEY-Q1PRO',
+                'category_id' => $catGear->id, 'brand_id' => $bKeychron->id, 'sku' => 'ACC-KEY-Q1PRO',
                 'name' => 'Bàn phím cơ Custom Keychron Q1 Pro QMK/VIA Aluminum', 'slug' => 'keychron-q1-pro-wireless',
                 'short_description' => 'Khung nhôm CNC nguyên khối Double-Gasket, kết nối Bluetooth 5.1 & Hotswap 5-pin.',
                 'description' => 'Tùy biến keymap QMK/VIA không giới hạn cho lập trình viên và game thủ yêu thích cảm giác gõ cao cấp.',
                 'price' => 4590000, 'sale_price' => 4190000, 'stock_quantity' => 10, 'sold_count' => 23, 'warranty_months' => 12,
                 'cpu' => 'ARM Cortex-M4 QMK MCU', 'ram' => 'K Pro Banana Switch', 'rom' => 'Bluetooth 5.1 / Type-C', 'gpu' => 'Double-Gasket Mount',
                 'screen' => 'CNC Rotary Knob', 'battery' => '4000 mAh (100 giờ)', 'usage_type' => 'do-hoa',
-                'thumbnail' => '/images/products/keychron-q1-pro.svg', 'is_featured' => false,
+                'thumbnail' => '/images/products/keychron-q1-pro.jpg', 'is_featured' => false,
                 'variants' => [['Carbon Black - Banana Switch', 'BLK', 0, 10]],
             ],
         ];
@@ -527,7 +528,7 @@ class DatabaseSeeder extends Seeder
                 'order_id' => $deliveredItemsForRma[2]['order']->id,
                 'order_item_id' => $deliveredItemsForRma[2]['item']->id,
                 'user_id' => $deliveredItemsForRma[2]['buyer']->id,
-                'serial_number' => 'SN-XM5-7712390',
+                'serial_number' => 'SN-ROG-G16-882104',
                 'request_type' => 'warranty',
                 'issue_description' => 'Chế độ chống ồn ANC tự ngắt sau 15 phút.',
                 'status' => 'submitted',
@@ -624,7 +625,7 @@ class DatabaseSeeder extends Seeder
                 'is_verified_purchase' => $r[8],
                 'is_approved' => $r[9],
                 'admin_reply' => $r[10],
-                'replied_at' => $r[10] ? Carbon::now()->subDays(1) : null,
+                'replied_at' => $r[10] ? Carbon::now() : null,
                 'replied_by' => $r[10] ? $tu->id : null,
             ]);
         }
