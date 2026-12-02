@@ -1,0 +1,86 @@
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+Example (Tests\Unit\Example)
+ ✔ That true is true
+
+Models Audit (Tests\Unit\ModelsAudit)
+ ✔ All 16 models can query database
+ ✔ Relationships integrity
+
+Auth Rbac And Integration (Tests\Feature\AuthRbacAndIntegration)
+ ✔ Register always creates customer and login logout works
+ ✔ Locked user cannot login
+ ✔ Password reset token is hashed single use and expires
+ ✔ Profile address book crud default promotion and idor protection
+ ✔ Admin users rbac and self protection
+ ✔ Catalog slug filter category form and product detail integration
+ ✔ Checkout plus trung anh cancel restocks exactly once no double restock
+
+Cart Checkout (Tests\Feature\CartCheckout)
+ ✔ Guest can add to cart and sees count
+ ✔ Adding same product twice merges quantity
+ ✔ Cannot add more than stock
+ ✔ Product with variants requires variant
+ ✔ Variant price adjustment is applied
+ ✔ Update and remove cart item
+ ✔ Cart respects total stock across variants
+ ✔ Update respects total stock across variants
+ ✔ User cannot modify someone elses cart item
+ ✔ Coupon rules
+ ✔ Checkout requires login and non empty cart
+ ✔ Guest cart is merged after login
+ ✔ Cod checkout creates order and deducts stock
+ ✔ Free shipping when total at least 5m
+ ✔ Qr checkout shows qr and mock paid
+ ✔ Checkout rejects when stock changed
+ ✔ Variant stock is deducted
+ ✔ Checkout validation
+ ✔ Cancelling order restores stock once
+ ✔ Other user cannot view order
+ ✔ Stale coupon in session does not block checkout
+ ✔ Admin can manage coupons and customer cannot
+ ✔ Cancelling order restores sold count and coupon usage
+
+Example (Tests\Feature\Example)
+ ✔ The application returns a successful response
+
+Order Review Flow (Tests\Feature\OrderReviewFlow)
+ ✔ New cod order reaches staff and can be accepted
+ ✔ Qr order cannot be accepted until payment is confirmed
+ ✔ Order with mismatched total is blocked
+ ✔ Declining requires reason and restores stock once
+ ✔ Customer sees decline reason on their order
+ ✔ Customer cannot use staff order screens
+
+Security Audit (Tests\Feature\SecurityAudit)
+ ✔ Storefront footer does not expose api links
+ ✔ Api stats requires staff or admin authentication
+ ✔ Api order tracking prevents unauthenticated access and idor
+ ✔ Api products hides inactive products and internal thresholds
+ ✔ Dev login route is disabled when flag is off
+ ✔ Security headers applied to web and api without unsafe eval
+ ✔ Csv export neutralizes formula injection payloads
+ ✔ Admin dashboard handles malformed date filters safely
+ ✔ Review page escapes stored xss payloads
+ ✔ Login lockout blocks brute force after five failures
+ ✔ Dev shop route is disabled by default
+ ✔ Sensitive routes send no store cache control and isolation headers
+ ✔ Cart quantity rejects excessive values
+ ✔ Upload directories have php execution blocked htaccess
+ ✔ Csp script src uses nonce without unsafe inline and no external cdns
+ ✔ All cookies are httponly without xsrf token cookie
+ ✔ Redirect responses have empty body preventing big redirect
+ ✔ Invalid star and catalog filters resist boolean sqli probing
+
+Tu Module (Tests\Feature\TuModule)
+ ✔ Home page
+ ✔ Ai advisor
+ ✔ Review page
+ ✔ Admin dashboard
+ ✔ Export revenue csv
+ ✔ Api products
+ ✔ Customer can post review
+
+Time: 00:05.107, Memory: 48.00 MB
+
+OK (65 tests, 357 assertions)
