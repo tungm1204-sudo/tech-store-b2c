@@ -22,7 +22,7 @@
             <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
                 <h5 class="fw-bold mb-3"><i class="bi bi-truck text-primary me-2"></i>Thông tin nhận hàng</h5>
                 @if($addresses->isNotEmpty())
-                    <label class="form-label">Địa chỉ đã lưu</label>
+                    <label for="savedAddress" class="form-label">Địa chỉ đã lưu</label>
                     <select class="form-select mb-3" id="savedAddress">
                         <option value="">-- Nhập địa chỉ khác --</option>
                         @foreach($addresses as $address)
@@ -38,24 +38,24 @@
 
                 <div class="row g-3">
                     <div class="col-md-6">
-                        <label class="form-label">Họ và tên người nhận *</label>
+                        <label for="customer_name" class="form-label">Họ và tên người nhận *</label>
                         <input name="customer_name" id="customer_name" class="form-control" maxlength="120" required value="{{ old('customer_name', $defaultAddress->recipient_name ?? $user->name) }}">
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label">Số điện thoại *</label>
+                        <label for="customer_phone" class="form-label">Số điện thoại *</label>
                         <input name="customer_phone" id="customer_phone" class="form-control" maxlength="25" required value="{{ old('customer_phone', $defaultAddress->recipient_phone ?? $user->phone) }}">
                     </div>
                     <div class="col-12">
-                        <label class="form-label">Email</label>
-                        <input type="email" name="customer_email" class="form-control" maxlength="150" value="{{ old('customer_email', $user->email) }}">
+                        <label for="customer_email" class="form-label">Email</label>
+                        <input type="email" name="customer_email" id="customer_email" class="form-control" maxlength="150" value="{{ old('customer_email', $user->email) }}">
                     </div>
                     <div class="col-12">
-                        <label class="form-label">Địa chỉ giao hàng *</label>
+                        <label for="shipping_address" class="form-label">Địa chỉ giao hàng *</label>
                         <textarea name="shipping_address" id="shipping_address" class="form-control" rows="3" maxlength="1000" required>{{ old('shipping_address', $defaultAddress->full_address ?? $user->address) }}</textarea>
                     </div>
                     <div class="col-12">
-                        <label class="form-label">Ghi chú cho cửa hàng</label>
-                        <textarea name="note" class="form-control" rows="2" maxlength="2000" placeholder="Thời gian nhận hàng, lưu ý giao hàng...">{{ old('note') }}</textarea>
+                        <label for="order_note" class="form-label">Ghi chú cho cửa hàng</label>
+                        <textarea name="note" id="order_note" class="form-control" rows="2" maxlength="2000" placeholder="Thời gian nhận hàng, lưu ý giao hàng...">{{ old('note') }}</textarea>
                     </div>
                 </div>
             </div>
@@ -97,15 +97,17 @@
                 @endforeach
                 <hr>
                 <div class="d-flex justify-content-between mb-2"><span class="text-secondary">Tạm tính</span><span>{{ $money($summary['subtotal']) }}</span></div>
-                <div class="d-flex justify-content-between mb-2"><span class="text-secondary">Mã giảm giá</span><span class="text-success">-{{ $money($summary['discount']) }}</span></div>
+                @if((float) $summary['discount'] > 0)
+                    <div class="d-flex justify-content-between mb-2"><span class="text-secondary">Mã giảm giá</span><span class="text-success">-{{ $money($summary['discount']) }}</span></div>
+                @endif
                 <div class="d-flex justify-content-between mb-3"><span class="text-secondary">Vận chuyển</span><span>{{ $summary['shipping'] ? $money($summary['shipping']) : 'Miễn phí' }}</span></div>
                 <hr>
-                <div class="d-flex justify-content-between align-items-center mb-4"><strong>Tổng thanh toán</strong><strong class="fs-4 text-primary">{{ $money($summary['total']) }}</strong></div>
+                <div class="d-flex justify-content-between align-items-center mb-4"><strong>Tổng thanh toán</strong><strong class="fs-4 text-danger">{{ $money($summary['total']) }}</strong></div>
                 <button type="submit" class="btn btn-primary btn-lg w-100 rounded-3">
                     Xác nhận đặt hàng <i class="bi bi-shield-check ms-1"></i>
                 </button>
                 <a href="{{ route('cart.index') }}" class="btn btn-link mt-2 text-decoration-none">Quay lại giỏ hàng</a>
-                <p class="small text-secondary mt-2 mb-0"><i class="bi bi-lock-fill me-1"></i>Máy chủ kiểm tra lại giá và kho trong một giao dịch CSDL trước khi lưu đơn.</p>
+                <p class="small text-secondary mt-2 mb-0"><i class="bi bi-lock-fill me-1"></i>Hệ thống sẽ tự động xác nhận lại giá bán và tình trạng tồn kho trước khi tạo đơn hàng.</p>
             </div>
         </div>
     </div>

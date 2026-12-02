@@ -24,6 +24,9 @@
 @once
 @push('styles')
 <style>
+    #reviews-section {
+        scroll-margin-top: 88px;
+    }
     .ts-review-shell {
         border: 1px solid #e2e8f0;
         border-radius: 16px;

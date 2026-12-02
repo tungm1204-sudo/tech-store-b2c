@@ -54,6 +54,34 @@
             border-radius: 20px;
             color: #fff;
         }
+        .ts-navbar input.form-control::placeholder {
+            color: #94a3b8;
+            opacity: 1;
+        }
+        .form-check-input {
+            border-color: #94a3b8;
+        }
+        .badge.bg-warning,
+        .badge.bg-info {
+            color: #0f172a !important;
+        }
+        .ts-stepper {
+            position: relative;
+        }
+        .ts-stepper::before {
+            content: "";
+            position: absolute;
+            top: 18px;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: #e2e8f0;
+            z-index: 0;
+        }
+        .ts-stepper-step {
+            position: relative;
+            z-index: 1;
+        }
     </style>
     @stack('styles')
 </head>

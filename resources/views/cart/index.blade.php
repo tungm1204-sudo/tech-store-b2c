@@ -110,15 +110,17 @@
             <div class="d-flex justify-content-between mb-2">
                 <span class="text-secondary">Tạm tính</span><span>{{ $money($summary['subtotal']) }}</span>
             </div>
-            <div class="d-flex justify-content-between mb-2">
-                <span class="text-secondary">Giảm giá</span><span class="text-success">-{{ $money($summary['discount']) }}</span>
-            </div>
+            @if((float) $summary['discount'] > 0)
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-secondary">Giảm giá</span><span class="text-success">-{{ $money($summary['discount']) }}</span>
+                </div>
+            @endif
             <div class="d-flex justify-content-between mb-3">
                 <span class="text-secondary">Phí vận chuyển</span><span>{{ $summary['shipping'] ? $money($summary['shipping']) : 'Miễn phí' }}</span>
             </div>
             <hr>
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <strong>Tổng thanh toán</strong><strong class="fs-4 text-primary">{{ $money($summary['total']) }}</strong>
+                <strong>Tổng thanh toán</strong><strong class="fs-4 text-danger">{{ $money($summary['total']) }}</strong>
             </div>
             <a href="{{ route('checkout.index') }}" class="btn btn-primary btn-lg w-100 rounded-3">
                 Tiến hành thanh toán <i class="bi bi-arrow-right ms-1"></i>

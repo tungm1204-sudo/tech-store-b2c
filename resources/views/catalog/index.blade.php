@@ -162,9 +162,11 @@
                         </a>
 
                         <div class="mb-2">
-                            @if($product->cpu)<span class="spec-pill">{{ Str::limit($product->cpu, 22) }}</span>@endif
-                            @if($product->ram)<span class="spec-pill">{{ $product->ram }}</span>@endif
-                            @if($product->rom)<span class="spec-pill">{{ $product->rom }}</span>@endif
+                            @foreach([$product->cpu ? Str::limit($product->cpu, 22) : null, $product->ram, $product->rom] as $specVal)
+                                @if(filled($specVal) && strtoupper(trim((string) $specVal)) !== 'N/A')
+                                    <span class="spec-pill">{{ $specVal }}</span>
+                                @endif
+                            @endforeach
                         </div>
 
                         <div class="mt-auto pt-2 border-top">

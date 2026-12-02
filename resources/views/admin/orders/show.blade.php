@@ -20,11 +20,11 @@
     @if($order->status === 'cancelled')
         <div class="text-danger fw-bold"><i class="bi bi-x-octagon me-1"></i>Đã hủy — {{ $order->cancelled_reason }}</div>
     @else
-        <div class="d-flex justify-content-between text-center">
+        <div class="d-flex justify-content-between text-center ts-stepper">
             @foreach($flow as $i => $step)
-                <div class="flex-fill">
+                <div class="flex-fill ts-stepper-step">
                     <div class="rounded-circle mx-auto d-flex align-items-center justify-content-center {{ $i <= $currentIdx ? 'bg-success text-white' : 'bg-light text-muted border' }}" style="width:36px;height:36px">
-                        @if($i < $currentIdx)<i class="bi bi-check-lg"></i>@else{{ $i + 1 }}@endif
+                        @if($i < $currentIdx || ($order->status === 'delivered' && $i === $currentIdx))<i class="bi bi-check-lg"></i>@else{{ $i + 1 }}@endif
                     </div>
                     <div class="small mt-1 {{ $i === $currentIdx ? 'fw-bold' : 'text-muted' }}">{{ $labels[$step] }}</div>
                 </div>

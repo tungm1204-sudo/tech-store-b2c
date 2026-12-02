@@ -40,8 +40,13 @@
                         <td>
                             <div class="d-flex align-items-center gap-3">
                                 @if ($product->thumbnail)
-                                    <img src="{{ asset($product->thumbnail) }}" alt="" width="44" height="44"
-                                         class="rounded-3 bg-light p-1">
+                                    @php
+                                        $thumbUrl = \Illuminate\Support\Str::startsWith($product->thumbnail, ['http://', 'https://'])
+                                            ? $product->thumbnail
+                                            : asset(ltrim($product->thumbnail, '/'));
+                                    @endphp
+                                    <img src="{{ $thumbUrl }}" alt="{{ $product->name }}" width="44" height="44"
+                                         class="rounded-3 bg-light p-1" style="object-fit: contain;">
                                 @endif
                                 <div>
                                     <div class="fw-semibold">{{ $product->name }}</div>
@@ -51,8 +56,8 @@
                         </td>
                         <td>{{ $product->brand->name ?? '—' }}</td>
                         <td><span class="badge bg-info-subtle text-info-emphasis">{{ $product->category->name ?? '—' }}</span></td>
-                        <td class="text-end fw-semibold">
-                            {{ number_format($product->price, 0, ',', '.') }} đ
+                        <td class="text-end fw-semibold text-nowrap">
+                            {{ number_format($product->price, 0, ',', '.') }}₫
                         </td>
                         <td class="text-center">
                             @if ($product->isLowStock())
@@ -77,7 +82,7 @@
                                       onsubmit="return confirm('Ẩn sản phẩm này khỏi trang khách?')">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn btn-sm btn-outline-warning">
+                                    <button type="submit" class="btn btn-sm btn-outline-secondary">
                                         <i class="bi bi-eye-slash"></i> Ẩn
                                     </button>
                                 </form>

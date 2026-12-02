@@ -100,6 +100,39 @@
             background: #f4f6fb;
             color: #0f172a;
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            overflow-x: clip;
+        }
+        .min-w-0 {
+            min-width: 0 !important;
+        }
+        .admin-main-shell {
+            min-width: 0;
+            max-width: 100%;
+            overflow-x: clip;
+        }
+        .form-check-input {
+            border-color: #94a3b8;
+        }
+        .badge.bg-warning,
+        .badge.bg-info {
+            color: #0f172a !important;
+        }
+        .ts-stepper {
+            position: relative;
+        }
+        .ts-stepper::before {
+            content: "";
+            position: absolute;
+            top: 18px;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: #e2e8f0;
+            z-index: 0;
+        }
+        .ts-stepper-step {
+            position: relative;
+            z-index: 1;
         }
         .admin-sidebar {
             width: 268px;
@@ -332,11 +365,11 @@
         </div>
     </div>
 
-    <div class="flex-grow-1 d-flex flex-column min-vh-100 min-w-0">
+    <div class="flex-grow-1 d-flex flex-column min-vh-100 min-w-0 admin-main-shell">
         <header class="admin-topbar px-3 px-md-4 py-2 d-flex justify-content-between align-items-center gap-3">
-            <div class="d-flex align-items-center gap-2 min-w-0">
+            <div class="d-flex align-items-center gap-2 min-w-0 flex-grow-1">
                 <button
-                    class="btn btn-outline-secondary btn-sm d-lg-none px-2 py-1"
+                    class="btn btn-outline-secondary btn-sm d-lg-none px-2 py-1 flex-shrink-0"
                     type="button"
                     data-bs-toggle="offcanvas"
                     data-bs-target="#adminMobileSidebar"
@@ -345,9 +378,9 @@
                 >
                     <i class="bi bi-list fs-5"></i>
                 </button>
-                <div class="min-w-0">
-                    <div class="d-flex align-items-center gap-2">
-                        <span class="badge text-bg-light border text-secondary fw-semibold d-none d-sm-inline-block" style="font-size: 0.7rem;">Admin</span>
+                <div class="min-w-0 flex-grow-1">
+                    <div class="d-flex align-items-center gap-2 min-w-0">
+                        <span class="badge text-bg-light border text-secondary fw-semibold d-none d-sm-inline-block flex-shrink-0" style="font-size: 0.7rem;">Admin</span>
                         <h1 class="h5 mb-0 fw-bold text-dark text-truncate">@yield('page_title', 'Bảng điều khiển Quản trị')</h1>
                     </div>
                 </div>

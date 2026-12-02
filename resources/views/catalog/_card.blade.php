@@ -21,10 +21,10 @@
             <small class="text-primary fw-semibold">{{ $product->brand->name ?? '' }}</small>
             <h6 class="fw-bold mt-1 mb-2 text-truncate-2">{{ $product->name }}</h6>
             <div class="mt-auto">
-                <span class="fw-bold text-danger">{{ $price }} đ</span>
+                <span class="fw-bold text-danger">{{ $price }}₫</span>
                 @if ($product->discount_percent > 0)
                     <small class="text-muted text-decoration-line-through ms-1">
-                        {{ number_format($product->price, 0, ',', '.') }} đ
+                        {{ number_format($product->price, 0, ',', '.') }}₫
                     </small>
                     <span class="badge bg-danger-subtle text-danger-emphasis ms-1">-{{ $product->discount_percent }}%</span>
                 @endif

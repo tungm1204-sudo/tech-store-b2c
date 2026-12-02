@@ -37,6 +37,8 @@
     }
     .ts-segmented {
         display: inline-flex;
+        flex-wrap: wrap;
+        max-width: 100%;
         background: #f1f5f9;
         padding: 4px;
         border-radius: 12px;
@@ -106,10 +108,10 @@
                 @endforeach
             </select>
 
-            <div class="d-flex align-items-center gap-1">
-                <input type="date" name="from_date" value="{{ request('from_date') }}" class="form-control form-control-sm rounded-3" style="width:auto;" title="Từ ngày">
+            <div class="d-flex align-items-center flex-wrap gap-1" style="max-width:100%;">
+                <input type="date" name="from_date" value="{{ request('from_date') }}" class="form-control form-control-sm rounded-3" style="width: 138px; max-width: 100%;" title="Từ ngày">
                 <span class="text-muted small">→</span>
-                <input type="date" name="to_date" value="{{ request('to_date') }}" class="form-control form-control-sm rounded-3" style="width:auto;" title="Đến ngày">
+                <input type="date" name="to_date" value="{{ request('to_date') }}" class="form-control form-control-sm rounded-3" style="width: 138px; max-width: 100%;" title="Đến ngày">
             </div>
 
             <button type="submit" class="btn btn-sm btn-primary rounded-3 px-3 fw-semibold">
