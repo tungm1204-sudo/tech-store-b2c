@@ -23,6 +23,7 @@
         ['title' => 'Mua nhiều nhất', 'items' => $bestSellers],
         ['title' => 'Sản phẩm nổi bật', 'items' => $featured],
     ];
+    $palette = ['#eef4ff', '#fff4e8', '#ecfdf3', '#fdf2f8'];
 @endphp
 
 <div class="container py-4">
@@ -35,26 +36,39 @@
         <a href="{{ route('products.index') }}" class="btn btn-light btn-lg fw-semibold">Khám phá sản phẩm</a>
     </div>
 
-    {{-- Danh mục: 4 ô xếp ngang trên màn hình lớn --}}
-    <section class="mb-5">
-        <h5 class="fw-bold mb-3">Danh mục</h5>
-        <div class="row row-cols-2 row-cols-md-4 g-3">
-            @foreach ($categories as $category)
-                <div class="col">
-                    <a href="{{ route('products.index', ['category' => $category->id]) }}"
-                       class="card border-0 shadow-sm rounded-4 text-center text-decoration-none text-dark h-100 category-card">
-                        <div class="card-body py-4">
-                            <div class="category-icon mx-auto mb-3 rounded-circle d-flex align-items-center justify-content-center">
-                                <i class="bi {{ $category->icon ?? 'bi-box' }} fs-3 text-primary"></i>
-                            </div>
-                            <div class="fw-semibold">{{ $category->name }}</div>
-                            <small class="text-muted">{{ $category->products_count }} sản phẩm</small>
-                        </div>
-                    </a>
-                </div>
-            @endforeach
-        </div>
-    </section>
+    {{-- Danh mục: ảnh đại diện, 4 ô xếp ngang trên màn hình lớn --}}
+<section class="mb-5">
+    <div class="section-title mb-3">
+        <i class="bi bi-grid-fill me-2"></i>Danh mục
+    </div>
+    <div class="row row-cols-2 row-cols-md-4 g-3">
+        @foreach ($categories as $category)
+            @php
+                $catImage = public_path('images/categories/' . $category->slug . '.jpg');
+                $thumb = file_exists($catImage)
+                    ? 'images/categories/' . $category->slug . '.jpg'
+                    : $category->products()->where('is_active', true)->whereNotNull('thumbnail')->value('thumbnail');
+                $bg = $palette[$loop->index % count($palette)];
+            @endphp
+            <div class="col">
+                <a href="{{ route('products.index', ['category' => $category->id]) }}"
+                   class="cat-card card border-0 rounded-4 text-center text-decoration-none text-dark h-100">
+                    <div class="cat-img rounded-top-4 d-flex align-items-center justify-content-center p-3">
+                        @if ($thumb)
+                            <img src="{{ asset($thumb) }}" alt="{{ $category->name }}" class="img-fluid">
+                        @else
+                            <i class="bi bi-box fs-1 text-primary"></i>
+                        @endif
+                    </div>
+                    <div class="card-body py-3">
+                        <div class="fw-bold">{{ $category->name }}</div>
+                        <small class="text-muted">{{ $category->products_count }} sản phẩm</small>
+                    </div>
+                </a>
+            </div>
+        @endforeach
+    </div>
+</section>
 
     {{-- Các nhóm sản phẩm tiêu biểu --}}
     @foreach ($sections as $section)
@@ -94,5 +108,10 @@
         overflow: hidden;
         min-height: 2.6em;
     }
+    .cat-img img {
+    max-height: 150px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
 </style>
 @endsection

@@ -196,7 +196,52 @@
 
     <footer class="bg-dark text-white py-4 mt-auto">
     <div class="container">
-        {{-- Nội dung footer sẽ thêm sau --}}
+        <div class="row gy-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <span class="bg-primary rounded-3 px-2 py-1"><i class="bi bi-cpu-fill"></i></span>
+                    <span class="fw-bold fs-5">TechStore <span class="text-info">B2C</span></span>
+                </div>
+                <p class="small text-white-50 mb-3" style="line-height:1.7">
+                Cửa hàng đồ công nghệ chính hãng: điện thoại, laptop, tablet và phụ kiện.
+                Bảo hành RMA 12–36 tháng, giao hàng nhanh toàn quốc.
+                </p>
+            </div>
+
+            <div class="col-lg-2 col-md-6 col-6">
+                <h6 class="fw-bold text-uppercase small mb-3">Danh mục</h6>
+                <ul class="list-unstyled small mb-0" style="line-height:2.1">
+                    <li><a href="{{ route('products.index') }}" class="text-white-50 text-decoration-none">Điện thoại</a></li>
+                    <li><a href="{{ route('products.index') }}" class="text-white-50 text-decoration-none">Laptop</a></li>
+                    <li><a href="{{ route('products.index') }}" class="text-white-50 text-decoration-none">Tablet</a></li>
+                    <li><a href="{{ route('products.index') }}" class="text-white-50 text-decoration-none">Phụ kiện</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-2 col-md-6 col-6">
+                <h6 class="fw-bold text-uppercase small mb-3">Hỗ trợ</h6>
+                <ul class="list-unstyled small mb-0" style="line-height:2.1">
+                    <li><a href="#" class="text-white-50 text-decoration-none">Chính sách bảo hành</a></li>
+                    <li><a href="#" class="text-white-50 text-decoration-none">Đổi trả trong 7 ngày</a></li>
+                    <li><a href="#" class="text-white-50 text-decoration-none">Hướng dẫn mua hàng</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-4 col-md-12">
+                <h6 class="fw-bold text-uppercase small mb-3">Liên hệ</h6>
+                <ul class="list-unstyled small mb-0 text-white-50" style="line-height:2.1">
+                <li><i class="bi bi-geo-alt me-2"></i>Hà Nội, Việt Nam</li>
+                <li><i class="bi bi-telephone me-2"></i>1900 xxxx</li>
+                <li><i class="bi bi-envelope me-2"></i>support@techstore.vn</li>
+            </ul>
+        </div>
+    </div>
+
+    <hr class="border-secondary my-4">
+
+    <div class="small text-white-50 text-center">
+        © {{ date('Y') }} TechStore B2C 
+    </div>
     </div>
 </footer>
 
