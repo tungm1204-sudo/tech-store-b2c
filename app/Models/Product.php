@@ -41,6 +41,10 @@ class Product extends Model
     protected $casts = [
         'price' => 'decimal:2',
         'sale_price' => 'decimal:2',
+        'stock_quantity' => 'integer',
+        'low_stock_threshold' => 'integer',
+        'sold_count' => 'integer',
+        'warranty_months' => 'integer',
         'specs_json' => 'array',
         'is_featured' => 'boolean',
         'is_active' => 'boolean',
