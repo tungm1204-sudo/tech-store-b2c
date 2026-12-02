@@ -16,3 +16,6 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+/tests/jmeter/results.jtl
+/tests/jmeter/html-report
+/tests/jmeter/jmeter.log
