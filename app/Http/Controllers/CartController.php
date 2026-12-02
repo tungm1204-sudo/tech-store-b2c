@@ -22,7 +22,7 @@ class CartController extends Controller
         $data = $request->validate([
             'product_id' => ['required', 'integer', 'exists:products,id'],
             'variant_id' => ['nullable', 'integer', 'exists:product_variants,id'],
-            'quantity' => ['nullable', 'integer', 'min:1'],
+            'quantity' => ['nullable', 'integer', 'min:1', 'max:50'],
         ]);
 
         $cartService->add(
@@ -40,7 +40,7 @@ class CartController extends Controller
     public function update(Request $request, int $item, CartService $cartService)
     {
         $data = $request->validate([
-            'quantity' => ['required', 'integer', 'min:1'],
+            'quantity' => ['required', 'integer', 'min:1', 'max:50'],
         ]);
 
         $cartService->update($item, (int) $data['quantity']);

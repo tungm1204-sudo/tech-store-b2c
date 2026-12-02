@@ -28,7 +28,7 @@
         <dt class="col-sm-3">Loại yêu cầu</dt><dd class="col-sm-9">{{ $rma->request_type === 'return' ? 'Đổi trả' : 'Bảo hành / Sửa chữa' }}</dd>
         <dt class="col-sm-3">Serial / IMEI</dt><dd class="col-sm-9">{{ $rma->serial_number }}</dd>
         <dt class="col-sm-3">Mô tả lỗi</dt><dd class="col-sm-9">{!! nl2br(e($rma->issue_description)) !!}</dd>
-        @if($rma->evidence_url)<dt class="col-sm-3">Minh chứng</dt><dd class="col-sm-9"><a href="{{ $rma->evidence_url }}" target="_blank" rel="noopener">Xem tệp đính kèm</a></dd>@endif
+        @if($rma->evidence_url)<dt class="col-sm-3">Minh chứng</dt><dd class="col-sm-9"><a href="{{ $rma->evidence_url }}" target="_blank" rel="noopener noreferrer">Xem tệp đính kèm</a></dd>@endif
         @if($rma->resolution_note)<dt class="col-sm-3">Phản hồi của cửa hàng</dt><dd class="col-sm-9">{!! nl2br(e($rma->resolution_note)) !!}</dd>@endif
         <dt class="col-sm-3">Ngày gửi</dt><dd class="col-sm-9">{{ $rma->created_at->format('d/m/Y H:i') }}</dd>
     </dl>

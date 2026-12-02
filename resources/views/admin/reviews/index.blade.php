@@ -179,7 +179,7 @@
                         <div class="small text-muted mt-1 d-flex align-items-center flex-wrap gap-2">
                             @if($rv->product)
                                 <a href="{{ ts_route(['products.show', 'reviews.index'], $rv->product->slug) }}"
-                                   class="text-decoration-none fw-semibold text-primary" target="_blank">
+                                   class="text-decoration-none fw-semibold text-primary" target="_blank" rel="noopener noreferrer">
                                     <i class="bi bi-laptop me-1"></i>{{ $rv->product->name }}
                                 </a>
                                 <span>•</span>

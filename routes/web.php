@@ -64,7 +64,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
+    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->middleware('throttle:6,1,profile_pwd')->name('profile.password');
 
     Route::post('/profile/addresses', [ProfileController::class, 'storeAddress'])->name('profile.addresses.store');
     Route::put('/profile/addresses/{address}', [ProfileController::class, 'updateAddress'])->whereNumber('address')->name('profile.addresses.update');
@@ -109,17 +109,17 @@ Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
 Route::post('/cart/items', [CartController::class, 'add'])->name('cart.add');
 Route::patch('/cart/items/{item}', [CartController::class, 'update'])->whereNumber('item')->name('cart.update');
 Route::delete('/cart/items/{item}', [CartController::class, 'remove'])->whereNumber('item')->name('cart.remove');
-Route::post('/cart/coupon', [CartController::class, 'applyCoupon'])->name('cart.coupon.apply');
+Route::post('/cart/coupon', [CartController::class, 'applyCoupon'])->middleware('throttle:15,1,cart_coupon')->name('cart.coupon.apply');
 Route::delete('/cart/coupon', [CartController::class, 'removeCoupon'])->name('cart.coupon.remove');
 
 Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
 Route::post('/checkout', [CheckoutController::class, 'store'])->middleware('throttle:10,1')->name('checkout.store');
 Route::get('/checkout/orders/{order}/payment', [CheckoutController::class, 'payment'])->whereNumber('order')->name('checkout.payment');
-Route::get('/checkout/orders/{order}/payment-status', [CheckoutController::class, 'paymentStatus'])->whereNumber('order')->name('checkout.payment-status');
+Route::get('/checkout/orders/{order}/payment-status', [CheckoutController::class, 'paymentStatus'])->middleware('throttle:40,1,payment_poll')->whereNumber('order')->name('checkout.payment-status');
 Route::get('/checkout/orders/{order}/result', [CheckoutController::class, 'result'])->whereNumber('order')->name('checkout.result');
 Route::post('/checkout/orders/{order}/mock-paid', [CheckoutController::class, 'mockPaid'])->whereNumber('order')->name('checkout.mock-paid');
 
-if (app()->environment('local')) {
+if (app()->environment('local') && filter_var(env('ENABLE_DEV_LOGIN', false), FILTER_VALIDATE_BOOLEAN)) {
     Route::get('/dev/shop', [\App\Http\Controllers\DevShopController::class, 'index'])->name('dev.shop');
 }
 
@@ -143,7 +143,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/warranties', 'App\\Http\\Controllers\\RMAController@index')->name('warranties.index');
     Route::get('/warranties/create', 'App\\Http\\Controllers\\RMAController@create')->name('warranties.create');
-    Route::post('/warranties', 'App\\Http\\Controllers\\RMAController@store')->name('warranties.store');
+    Route::post('/warranties', 'App\\Http\\Controllers\\RMAController@store')->middleware('throttle:10,1,rma_store')->name('warranties.store');
     Route::get('/warranties/{warranty}', 'App\\Http\\Controllers\\RMAController@show')->whereNumber('warranty')->name('warranties.show');
 });
 

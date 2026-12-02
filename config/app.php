@@ -43,6 +43,27 @@ return [
 
     'debug' => (bool) env('APP_DEBUG', false),
 
+    'debug_blacklist' => [
+        '_ENV' => [
+            'APP_KEY',
+            'DB_PASSWORD',
+            'REDIS_PASSWORD',
+            'MAIL_PASSWORD',
+            'AWS_SECRET_ACCESS_KEY',
+            'PUSHER_APP_SECRET',
+            'VIETQR_ACCOUNT_NO',
+        ],
+        '_SERVER' => [
+            'APP_KEY',
+            'DB_PASSWORD',
+            'REDIS_PASSWORD',
+            'MAIL_PASSWORD',
+            'AWS_SECRET_ACCESS_KEY',
+            'PUSHER_APP_SECRET',
+            'VIETQR_ACCOUNT_NO',
+        ],
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Application URL

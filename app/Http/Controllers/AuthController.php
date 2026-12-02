@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
 
 /**
  * Xác thực tài khoản: Đăng ký, Đăng nhập, Đăng xuất (Phụ trách: Điền)
@@ -30,12 +31,25 @@ class AuthController extends Controller
         ]);
 
         $email = strtolower(trim($credentials['email']));
+        $throttleKey = 'login:' . sha1($email . '|' . $request->ip());
+
+        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
+            $seconds = RateLimiter::availableIn($throttleKey);
+
+            return back()
+                ->withInput($request->only('email', 'remember'))
+                ->withErrors(['email' => "Bạn đã nhập sai quá nhiều lần. Vui lòng thử lại sau {$seconds} giây."]);
+        }
 
         if (! Auth::attempt(['email' => $email, 'password' => $credentials['password']], $request->boolean('remember'))) {
+            RateLimiter::hit($throttleKey, 60);
+
             return back()
                 ->withInput($request->only('email', 'remember'))
                 ->withErrors(['email' => 'Email hoặc mật khẩu không chính xác.']);
         }
+
+        RateLimiter::clear($throttleKey);
 
         /** @var User $user */
         $user = Auth::user();

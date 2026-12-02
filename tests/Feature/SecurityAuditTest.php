@@ -249,4 +249,70 @@ class SecurityAuditTest extends TestCase
         $response->assertDontSee('<script>alert("xss")</script>', false);
         $response->assertSee('&lt;script&gt;alert(1)&lt;/script&gt;', false);
     }
+
+    public function test_login_lockout_blocks_brute_force_after_five_failures(): void
+    {
+        $this->createUser('customer', 'lockout-test@example.com');
+
+        for ($i = 0; $i < 5; $i++) {
+            $this->post('/login', [
+                'email'    => 'lockout-test@example.com',
+                'password' => 'wrong-password',
+            ])->assertSessionHasErrors('email');
+        }
+
+        $res = $this->post('/login', [
+            'email'    => 'lockout-test@example.com',
+            'password' => 'secret1234',
+        ]);
+
+        $res->assertSessionHasErrors('email');
+        $errors = session('errors')->get('email');
+        $this->assertStringContainsString('quá nhiều lần', $errors[0]);
+    }
+
+    public function test_dev_shop_route_is_disabled_by_default(): void
+    {
+        $this->get('/dev/shop')->assertStatus(404);
+        $this->get('/dev/shop?json=1')->assertStatus(404);
+    }
+
+    public function test_sensitive_routes_send_no_store_cache_control_and_isolation_headers(): void
+    {
+        $this->seedCatalog();
+        $admin = $this->createUser('admin', 'admin-headers@example.com');
+
+        $home = $this->get('/')->assertOk();
+        $home->assertHeader('Cross-Origin-Opener-Policy', 'same-origin');
+        $home->assertHeader('Cross-Origin-Resource-Policy', 'same-origin');
+
+        $dash = $this->actingAs($admin)->get('/admin/dashboard')->assertOk();
+        $dash->assertHeader('Cross-Origin-Opener-Policy', 'same-origin');
+        $dash->assertHeader('Cross-Origin-Resource-Policy', 'same-origin');
+        $dash->assertHeader('Pragma', 'no-cache');
+        $this->assertStringContainsString('no-store', (string) $dash->headers->get('Cache-Control'));
+    }
+
+    public function test_cart_quantity_rejects_excessive_values(): void
+    {
+        [$active] = $this->seedCatalog();
+
+        $this->post(route('cart.add'), [
+            'product_id' => $active->id,
+            'quantity'   => 999,
+        ])->assertSessionHasErrors('quantity');
+    }
+
+    public function test_upload_directories_have_php_execution_blocked_htaccess(): void
+    {
+        foreach ([
+            base_path('public/images/.htaccess'),
+            base_path('storage/app/public/.htaccess'),
+        ] as $file) {
+            $this->assertFileExists($file);
+            $content = (string) file_get_contents($file);
+            $this->assertStringContainsString('php_flag engine off', $content);
+            $this->assertStringContainsString('Require all denied', $content);
+        }
+    }
 }
