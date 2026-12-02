@@ -29,8 +29,8 @@ class HomeController extends Controller
 
         if (Schema::hasTable('brands')) {
             $brands = Brand::query()
+                ->whereHas('products', fn ($q) => $q->where('is_active', true))
                 ->withCount(['products' => fn ($q) => $q->where('is_active', true)])
-                ->having('products_count', '>', 0)
                 ->orderByDesc('products_count')
                 ->get();
         }

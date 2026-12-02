@@ -125,7 +125,11 @@ class ProductController extends Controller
     {
         if ($request->hasFile('thumbnail_file')) {
             $file = $request->file('thumbnail_file');
-            $filename = Str::slug($data['name']) . '-' . time() . '.' . $file->getClientOriginalExtension();
+            $ext = strtolower((string) $file->extension());
+            if (! in_array($ext, ['jpg', 'jpeg', 'png', 'webp'], true)) {
+                $ext = 'jpg';
+            }
+            $filename = Str::slug($data['name']) . '-' . time() . '-' . Str::random(6) . '.' . $ext;
             $file->move(public_path('images/products'), $filename);
             $data['thumbnail'] = '/images/products/' . $filename;
         }

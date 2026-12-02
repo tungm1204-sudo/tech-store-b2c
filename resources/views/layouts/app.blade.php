@@ -369,8 +369,7 @@
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small text-white-50">
             <span>© {{ date('Y') }} TechStore B2C</span>
             <div class="d-flex align-items-center gap-3">
-                <a href="{{ url('/api/v1/products') }}" class="text-info text-decoration-none" target="_blank"><i class="bi bi-braces me-1"></i>REST API v1 (/products)</a>
-                <a href="{{ url('/api/v1/stats') }}" class="text-info text-decoration-none" target="_blank"><i class="bi bi-graph-up me-1"></i>API /stats</a>
+                <span><i class="bi bi-shield-lock me-1 text-info"></i>Thanh toán bảo mật · Hàng chính hãng 100%</span>
             </div>
         </div>
     </div>

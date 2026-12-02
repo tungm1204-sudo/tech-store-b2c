@@ -29,6 +29,8 @@ class ReviewController extends Controller
     /** Gửi mới / cập nhật đánh giá (mỗi khách 1 đánh giá cho 1 sản phẩm) */
     public function store(Request $request, Product $product)
     {
+        abort_unless($product->is_active, 404);
+
         $data = $request->validate([
             'rating'  => ['required', 'integer', 'min:1', 'max:5'],
             'title'   => ['nullable', 'string', 'max:180'],

@@ -14,7 +14,7 @@ class Authenticate extends Middleware
      */
     protected function redirectTo($request)
     {
-        if (! $request->expectsJson()) {
+        if (! $request->expectsJson() && ! $request->is('api/*')) {
             // Khi nhánh hiện tại chưa có trang Login của Điền thì quay về trang chủ (có nút đăng nhập nhanh DEV)
             return ts_route(['login', 'home']);
         }

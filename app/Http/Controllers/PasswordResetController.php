@@ -52,7 +52,11 @@ class PasswordResetController extends Controller
             });
 
             $resetUrl = route('password.reset', ['token' => $rawToken, 'email' => $email]);
-            Log::info("[TechStore Password Reset] {$email} -> {$resetUrl}");
+            if (app()->environment('local')) {
+                Log::info("[TechStore Password Reset] {$email} -> {$resetUrl}");
+            } else {
+                Log::info("[TechStore Password Reset] Reset link issued for {$email}");
+            }
 
             try {
                 Mail::raw(

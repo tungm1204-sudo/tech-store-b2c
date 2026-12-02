@@ -37,8 +37,8 @@ use App\Http\Controllers\Admin\ProductController as AdminProductController;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/locale/{locale}', [HomeController::class, 'switchLocale'])->name('locale.switch');
 
-// Đăng nhập nhanh để test khi chưa có trang Login (chỉ bật khi APP_ENV=local)
-if (app()->environment('local')) {
+// Đăng nhập nhanh để test khi chưa có trang Login (chỉ bật khi APP_ENV=local và ENABLE_DEV_LOGIN=true)
+if (app()->environment('local') && filter_var(env('ENABLE_DEV_LOGIN', false), FILTER_VALIDATE_BOOLEAN)) {
     require __DIR__ . '/dev.php';
 }
 
@@ -173,7 +173,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:staff,admin'])
 
 // Đánh giá & Bình luận sản phẩm (kèm huy hiệu Verified Purchase)
 Route::get('/products/{product:slug}/reviews', [ReviewController::class, 'index'])->name('reviews.index');
-Route::post('/products/{product}/reviews', [ReviewController::class, 'store'])->name('reviews.store')->middleware('auth');
+Route::post('/products/{product}/reviews', [ReviewController::class, 'store'])->name('reviews.store')->middleware(['auth', 'throttle:10,1']);
 Route::delete('/reviews/{review}', [ReviewController::class, 'destroy'])->name('reviews.destroy')->middleware('auth');
 
 // Trợ lý AI tư vấn thiết bị công nghệ

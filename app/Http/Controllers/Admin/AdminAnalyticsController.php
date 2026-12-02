@@ -26,8 +26,23 @@ class AdminAnalyticsController extends Controller
             $period = 'month';
         }
         $selectedYear = (int) $request->get('year', now()->year);
-        $fromDate = $request->filled('from_date') ? Carbon::parse($request->from_date)->startOfDay() : null;
-        $toDate = $request->filled('to_date') ? Carbon::parse($request->to_date)->endOfDay() : null;
+        $fromDate = null;
+        if ($request->filled('from_date')) {
+            try {
+                $fromDate = Carbon::parse($request->from_date)->startOfDay();
+            } catch (\Throwable $e) {
+                $fromDate = null;
+            }
+        }
+
+        $toDate = null;
+        if ($request->filled('to_date')) {
+            try {
+                $toDate = Carbon::parse($request->to_date)->endOfDay();
+            } catch (\Throwable $e) {
+                $toDate = null;
+            }
+        }
 
         // 1. Tập đơn hàng hợp lệ (không tính đơn đã hủy vào doanh thu)
         $ordersQuery = Order::query();
@@ -136,10 +151,10 @@ class AdminAnalyticsController extends Controller
                 Product::with(['category', 'brand'])->orderBy('stock_quantity')->chunk(100, function ($rows) use ($out) {
                     foreach ($rows as $p) {
                         fputcsv($out, [
-                            $p->sku,
-                            $p->name,
-                            $p->category?->name,
-                            $p->brand?->name,
+                            $this->sanitizeCsvCell($p->sku),
+                            $this->sanitizeCsvCell($p->name),
+                            $this->sanitizeCsvCell($p->category?->name),
+                            $this->sanitizeCsvCell($p->brand?->name),
                             $p->effective_price,
                             $p->stock_quantity,
                             $p->low_stock_threshold,
@@ -154,13 +169,13 @@ class AdminAnalyticsController extends Controller
                     foreach ($rows as $r) {
                         fputcsv($out, [
                             $r->id,
-                            $r->product?->name,
-                            $r->user?->name,
+                            $this->sanitizeCsvCell($r->product?->name),
+                            $this->sanitizeCsvCell($r->user?->name),
                             $r->rating,
-                            $r->title,
-                            $r->comment,
+                            $this->sanitizeCsvCell($r->title),
+                            $this->sanitizeCsvCell($r->comment),
                             $r->is_verified_purchase ? 'Có' : 'Chưa',
-                            $r->admin_reply ?? 'Chưa phản hồi',
+                            $this->sanitizeCsvCell($r->admin_reply ?? 'Chưa phản hồi'),
                             $r->created_at?->format('Y-m-d H:i'),
                         ]);
                     }
@@ -170,16 +185,16 @@ class AdminAnalyticsController extends Controller
                 Order::orderByDesc('id')->chunk(100, function ($rows) use ($out) {
                     foreach ($rows as $o) {
                         fputcsv($out, [
-                            $o->order_code,
-                            $o->customer_name,
-                            $o->customer_phone,
+                            $this->sanitizeCsvCell($o->order_code),
+                            $this->sanitizeCsvCell($o->customer_name),
+                            $this->sanitizeCsvCell($o->customer_phone),
                             $o->subtotal,
                             $o->discount_amount,
                             $o->shipping_fee,
                             $o->total_amount,
                             strtoupper($o->payment_method),
                             strtoupper($o->payment_status),
-                            $o->status_label,
+                            $this->sanitizeCsvCell($o->status_label),
                             $o->created_at?->format('Y-m-d H:i'),
                         ]);
                     }
@@ -187,6 +202,19 @@ class AdminAnalyticsController extends Controller
             }
             fclose($out);
         }, $filename, ['Content-Type' => 'text/csv; charset=UTF-8']);
+    }
+
+    /** Ngăn CSV Formula Injection (=, +, -, @, tab, CR) khi mở báo cáo bằng Excel/Sheets. */
+    private function sanitizeCsvCell($value): string
+    {
+        $str = (string) ($value ?? '');
+        if ($str === '' || is_numeric($str)) {
+            return $str;
+        }
+        if (preg_match('/^[=+\-@\t\r]/', $str)) {
+            return "'" . $str;
+        }
+        return $str;
     }
 
     private function buildTrendSeries(string $period, int $year, ?Carbon $fromDate, ?Carbon $toDate): array
