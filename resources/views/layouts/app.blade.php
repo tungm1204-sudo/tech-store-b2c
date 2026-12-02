@@ -32,6 +32,9 @@
         .ts-tabular {
             font-variant-numeric: tabular-nums;
         }
+        .min-w-0 {
+            min-width: 0 !important;
+        }
         .ts-topbar {
             background: #020617;
             color: #cbd5e1;
@@ -233,7 +236,7 @@
 
                 <form action="{{ ts_route('products.index') }}" method="GET" class="d-flex me-lg-3 my-2 my-lg-0 ts-nav-search" role="search">
                     <div class="input-group input-group-sm">
-                        <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="{{ __('shop.search_hint') }}">
+                        <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="{{ app()->getLocale() === 'en' ? 'Search Laptop, iPhone, Tablet...' : 'Tìm Laptop, iPhone, Tablet...' }}">
                         <button class="btn btn-primary" type="submit" aria-label="Tìm kiếm"><i class="bi bi-search"></i></button>
                     </div>
                 </form>

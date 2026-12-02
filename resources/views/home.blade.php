@@ -13,28 +13,56 @@
         overflow: hidden;
         box-shadow: 0 18px 42px rgba(15, 23, 42, 0.16);
     }
+    .ts-hero-title {
+        font-size: clamp(1.58rem, 2.15vw, 2.15rem);
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.2;
+    }
     .ts-hero-showcase {
         position: relative;
         background: rgba(255, 255, 255, 0.08);
         border: 1px solid rgba(255, 255, 255, 0.16);
         backdrop-filter: blur(12px);
-        border-radius: 20px;
-        padding: 18px;
+        border-radius: 18px;
+        padding: 14px;
     }
     .ts-hero-device-card {
-        background: #ffffff;
+        position: relative;
         border-radius: 14px;
-        padding: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-shadow: 0 10px 26px rgba(2, 6, 23, 0.35);
+        overflow: hidden;
+        background: #0f172a;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        height: 158px;
+        box-shadow: 0 10px 24px rgba(2, 6, 23, 0.35);
+        display: block;
+        text-decoration: none;
+    }
+    .ts-hero-device-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+    .ts-hero-device-card:hover img {
+        transform: scale(1.06);
+    }
+    .ts-hero-device-caption {
+        position: absolute;
+        inset: auto 0 0 0;
+        padding: 18px 10px 8px;
+        background: linear-gradient(180deg, transparent 0%, rgba(2, 6, 23, 0.88) 100%);
+        color: #f8fafc;
+        font-size: 0.75rem;
+        font-weight: 600;
+        line-height: 1.2;
     }
     .ts-bento-side-deal {
         background: #ffffff;
         border: 1px solid #e2e8f0;
         border-radius: 20px;
         box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+        overflow: hidden;
         transition: transform 0.2s ease, border-color 0.2s ease;
     }
     .ts-bento-side-deal:hover {
@@ -45,11 +73,22 @@
         background: linear-gradient(135deg, #312e81 0%, #4f46e5 65%, #0284c7 100%);
         border-radius: 20px;
         color: #ffffff;
+        position: relative;
+        overflow: hidden;
         box-shadow: 0 10px 28px rgba(79, 70, 229, 0.2);
         transition: transform 0.2s ease;
     }
     .ts-bento-side-ai:hover {
         transform: translateY(-3px);
+    }
+    .ts-ai-chip {
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 500;
+        padding: 3px 10px;
+        color: #f8fafc;
     }
     .ts-trust-pill {
         background: #ffffff;
@@ -115,40 +154,42 @@
     {{-- 1. Asymmetric Bento Grid Hero --}}
     <div class="row g-3 mb-4">
         <div class="col-lg-8">
-            <div class="ts-bento-hero p-4 p-md-5 h-100 d-flex align-items-center">
-                <div class="row g-4 align-items-center w-100">
-                    <div class="col-md-7">
+            <div class="ts-bento-hero p-4 px-xl-5 py-xl-4 h-100 d-flex align-items-center">
+                <div class="row g-3 g-xl-4 align-items-center w-100 m-0">
+                    <div class="col-md-7 px-0 pe-md-3">
                         <span class="badge bg-warning text-dark rounded-pill px-3 py-2 mb-3">
                             <i class="bi bi-patch-check-fill me-1"></i>Chính hãng VN/A · Bảo hành 12–36 tháng
                         </span>
-                        <h1 class="display-6 fw-bold mb-3" style="letter-spacing: -0.02em; line-height: 1.18;">
+                        <h1 class="ts-hero-title mb-3">
                             Công nghệ chính hãng.<br>Chuẩn flagship mỗi ngày.
                         </h1>
-                        <p class="text-white-50 mb-4" style="font-size: 0.96rem;">
+                        <p class="text-white-50 mb-4" style="font-size: 0.94rem; line-height: 1.55;">
                             MacBook, iPhone, Galaxy S24 Ultra, Tablet OLED &amp; phụ kiện Hi-Res. Trả góp 0%, giao nhanh và kiểm tra kho trực tiếp.
                         </p>
                         <div class="d-flex flex-wrap gap-2">
-                            <a href="{{ route('products.index') }}" class="btn btn-light btn-lg rounded-pill px-4 fw-semibold text-dark">
+                            <a href="{{ route('products.index') }}" class="btn btn-light rounded-pill px-3 px-sm-4 py-2 fw-semibold text-dark text-nowrap">
                                 Khám phá sản phẩm <i class="bi bi-arrow-right ms-1"></i>
                             </a>
-                            <a href="{{ ts_route('ai_advisor.index') }}" class="btn btn-outline-light btn-lg rounded-pill px-4 fw-semibold">
+                            <a href="{{ ts_route('ai_advisor.index') }}" class="btn btn-outline-light rounded-pill px-3 px-sm-4 py-2 fw-semibold text-nowrap">
                                 <i class="bi bi-stars me-1 text-warning"></i>AI Tư vấn 30s
                             </a>
                         </div>
                     </div>
 
-                    <div class="col-md-5 d-none d-md-block">
+                    <div class="col-md-5 d-none d-md-block px-0">
                         <div class="ts-hero-showcase">
                             <div class="row g-2 align-items-center">
                                 <div class="col-6">
-                                    <div class="ts-hero-device-card" style="height: 145px;">
-                                        <img src="{{ asset('images/products/macbook-pro-14-m3.jpg') }}" alt="MacBook Pro 14 M3" class="img-fluid h-100" style="object-fit: contain; border-radius: 8px;">
-                                    </div>
+                                    <a href="{{ route('products.index', ['category' => 'laptop']) }}" class="ts-hero-device-card">
+                                        <img src="{{ asset('images/products/macbook-pro-14-m3.jpg') }}" alt="MacBook Pro 14 M3">
+                                        <span class="ts-hero-device-caption">MacBook Pro M3</span>
+                                    </a>
                                 </div>
                                 <div class="col-6">
-                                    <div class="ts-hero-device-card" style="height: 145px;">
-                                        <img src="{{ asset('images/products/iphone-16-pro-max.png') }}" alt="iPhone 16 Pro Max" class="img-fluid h-100" style="object-fit: contain; border-radius: 8px;">
-                                    </div>
+                                    <a href="{{ route('products.index', ['category' => 'dien-thoai']) }}" class="ts-hero-device-card">
+                                        <img src="{{ asset('images/products/iphone-16-pro-max.png') }}" alt="iPhone 16 Pro Max">
+                                        <span class="ts-hero-device-caption">iPhone 16 Pro Max</span>
+                                    </a>
                                 </div>
                             </div>
                             <div class="d-flex justify-content-between align-items-center mt-2 pt-1 small text-white-50">
@@ -168,29 +209,39 @@
                         ? $heroDeal->thumbnail
                         : asset(ltrim($heroDeal->thumbnail, '/'));
                 @endphp
-                <a href="{{ route('products.show', $heroDeal->slug) }}" class="ts-bento-side-deal p-3 text-decoration-none text-dark flex-grow-1 d-flex align-items-center gap-3">
-                    <div class="bg-light rounded-3 p-2 flex-shrink-0 d-flex align-items-center justify-content-center" style="width: 96px; height: 96px;">
-                        <img src="{{ $dealImg }}" alt="{{ $heroDeal->name }}" class="img-fluid h-100" style="object-fit: contain; border-radius: 8px;">
+                <a href="{{ route('products.show', $heroDeal->slug) }}" class="ts-bento-side-deal p-3 p-xl-4 text-decoration-none text-dark flex-grow-1 d-flex flex-column justify-content-between">
+                    <div class="d-flex justify-content-between align-items-center gap-2">
+                        <span class="badge bg-danger rounded-pill px-2 py-1"><i class="bi bi-fire me-1"></i>Deal Sốc -{{ $heroDeal->discount_percent }}%</span>
+                        <span class="small text-primary fw-semibold text-nowrap">Xem ngay <i class="bi bi-arrow-right"></i></span>
                     </div>
-                    <div class="min-w-0">
-                        <div class="d-flex align-items-center gap-2 mb-1">
-                            <span class="badge bg-danger rounded-pill">Deal Sốc -{{ $heroDeal->discount_percent }}%</span>
+                    <div class="d-flex align-items-center gap-3 mt-2 min-w-0">
+                        <div class="bg-light rounded-3 p-1 flex-shrink-0 d-flex align-items-center justify-content-center" style="width: 88px; height: 88px; border: 1px solid #f1f5f9;">
+                            <img src="{{ $dealImg }}" alt="{{ $heroDeal->name }}" style="width: 100%; height: 100%; object-fit: contain; border-radius: 8px;">
                         </div>
-                        <div class="fw-bold small text-dark text-truncate">{{ $heroDeal->name }}</div>
-                        <div class="fw-bold text-danger ts-tabular mt-1">{{ number_format($heroDeal->effective_price, 0, ',', '.') }}₫</div>
-                        <small class="text-muted text-decoration-line-through ts-tabular">{{ number_format($heroDeal->price, 0, ',', '.') }}₫</small>
+                        <div class="flex-grow-1 min-w-0">
+                            <div class="fw-bold text-dark ts-text-clamp-2" style="font-size: 0.92rem; line-height: 1.35; min-height: auto;">{{ $heroDeal->name }}</div>
+                            <div class="d-flex align-items-baseline gap-2 flex-wrap mt-2">
+                                <span class="fw-bold text-danger ts-tabular fs-6">{{ number_format($heroDeal->effective_price, 0, ',', '.') }}₫</span>
+                                <small class="text-muted text-decoration-line-through ts-tabular">{{ number_format($heroDeal->price, 0, ',', '.') }}₫</small>
+                            </div>
+                        </div>
                     </div>
                 </a>
             @endif
 
-            <a href="{{ ts_route('ai_advisor.index') }}" class="ts-bento-side-ai p-4 text-decoration-none d-flex flex-column justify-content-between">
-                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+            <a href="{{ ts_route('ai_advisor.index') }}" class="ts-bento-side-ai p-3 p-xl-4 text-decoration-none flex-grow-1 d-flex flex-column justify-content-between">
+                <div class="d-flex justify-content-between align-items-start gap-2">
                     <span class="badge bg-warning text-dark rounded-pill"><i class="bi bi-stars me-1"></i>AI Gadget Advisor</span>
                     <i class="bi bi-arrow-up-right-circle fs-5 text-white-50"></i>
                 </div>
-                <div>
-                    <div class="fw-bold fs-6 mb-1">Chưa biết chọn máy nào?</div>
-                    <div class="small text-white-50">Chọn nhu cầu &amp; ngân sách, AI gợi ý cấu hình chuẩn nhất trong 30 giây.</div>
+                <div class="my-2">
+                    <div class="fw-bold fs-6 mb-1 text-white">Chưa biết chọn máy nào?</div>
+                    <div class="small text-white-50">Chọn nhu cầu &amp; ngân sách, AI gợi ý cấu hình chuẩn nhất.</div>
+                </div>
+                <div class="d-flex flex-wrap gap-1 mt-1">
+                    <span class="ts-ai-chip">Theo ngân sách</span>
+                    <span class="ts-ai-chip">Theo nhu cầu</span>
+                    <span class="ts-ai-chip">Gợi ý trong 30s</span>
                 </div>
             </a>
         </div>
