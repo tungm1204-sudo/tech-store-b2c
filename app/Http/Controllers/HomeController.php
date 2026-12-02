@@ -2,35 +2,67 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Support\Facades\DB;
+use App\Models\Category;
+use App\Models\Product;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * Trang chủ KHUNG (Ngày 1-2 - Nguyễn Minh Tự dựng sẵn).
- * Mục đích: kiểm tra CSDL 16 bảng + dữ liệu mẫu đã chạy đúng trên máy từng thành viên.
- * Giao diện trang chủ bán hàng hoàn chỉnh sẽ do Tuyến thay thế trong nhánh của mình.
+ * Điều khiển Trang chủ & chuyển đổi ngôn ngữ (Phụ trách trang chủ: Tuyến).
  */
 class HomeController extends Controller
 {
-    /** 16 bảng nghiệp vụ của hệ thống (chuẩn hóa 3NF) */
-    private const TABLES = [
-        'users', 'user_addresses', 'categories', 'brands', 'products', 'product_images',
-        'product_variants', 'coupons', 'carts', 'cart_items', 'orders', 'order_items',
-        'warranty_requests', 'stock_receipts', 'stock_receipt_items', 'reviews',
-    ];
-
     public function index()
     {
-        $tableStats = [];
-        foreach (self::TABLES as $table) {
-            $tableStats[$table] = Schema::hasTable($table) ? DB::table($table)->count() : null;
+        $categories = collect();
+        $categoryThumbs = [];
+        $sections = [];
+
+        if (Schema::hasTable('categories')) {
+            $categories = Category::query()
+                ->withCount(['products' => fn ($q) => $q->where('is_active', true)])
+                ->orderBy('name')
+                ->get();
         }
 
-        $products = Schema::hasTable('products')
-            ? DB::table('products')->orderBy('id')->take(8)->get(['name', 'price', 'sale_price', 'stock_quantity'])
-            : collect();
+        if (Schema::hasTable('products')) {
+            $fallbackThumbs = Product::query()
+                ->where('is_active', true)
+                ->whereNotNull('thumbnail')
+                ->orderByDesc('is_featured')
+                ->orderBy('id')
+                ->get(['category_id', 'thumbnail'])
+                ->unique('category_id')
+                ->pluck('thumbnail', 'category_id');
 
-        return view('home', compact('tableStats', 'products'));
+            foreach ($categories as $category) {
+                $catImage = 'images/categories/' . $category->slug . '.jpg';
+                $categoryThumbs[$category->id] = file_exists(public_path($catImage))
+                    ? $catImage
+                    : $fallbackThumbs->get($category->id);
+            }
+
+            $base = Product::with('brand')->where('is_active', true);
+
+            // Giảm giá sâu nhất: tỷ lệ (giá gốc - giá khuyến mãi) / giá gốc lớn nhất
+            $topDiscount = (clone $base)
+                ->whereNotNull('sale_price')
+                ->where('sale_price', '>', 0)
+                ->whereColumn('sale_price', '<', 'price')
+                ->orderByRaw('(price - sale_price) / price DESC')
+                ->take(4)
+                ->get();
+
+            $bestSellers = (clone $base)->orderByDesc('sold_count')->take(4)->get();
+            $featured = (clone $base)->where('is_featured', true)->take(4)->get();
+
+            $sections = [
+                ['title' => 'Giảm giá sâu', 'items' => $topDiscount],
+                ['title' => 'Mua nhiều nhất', 'items' => $bestSellers],
+                ['title' => 'Sản phẩm nổi bật', 'items' => $featured],
+            ];
+        }
+
+        return view('home', compact('categories', 'categoryThumbs', 'sections'));
     }
 
     public function switchLocale(string $locale)

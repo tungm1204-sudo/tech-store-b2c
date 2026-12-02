@@ -95,12 +95,6 @@
                         </ul>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ ts_route('compare.index') }}">
-                            <i class="bi bi-columns-gap me-1"></i>{{ __('shop.compare') }}
-                            @if($compareCount > 0) <span class="badge bg-info text-dark">{{ $compareCount }}</span> @endif
-                        </a>
-                    </li>
-                    <li class="nav-item">
                         <a class="nav-link text-warning fw-semibold" href="{{ ts_route('ai_advisor.index') }}">
                             <i class="bi bi-stars me-1"></i>{{ __('shop.ai_advisor') }}
                         </a>
@@ -194,21 +188,60 @@
         @yield('content')
     </main>
 
-    <footer class="bg-dark text-light py-4 mt-auto">
-        <div class="container">
-            <div class="row g-3 align-items-center">
-                <div class="col-md-6">
-                    <h6 class="fw-bold mb-1"><i class="bi bi-cpu-fill text-info me-2"></i>TechStore B2C E-Commerce Platform</h6>
-                    <p class="small text-secondary mb-0">Đề tài BTL Lập trình Web • Nhóm 5 Sinh viên: Điền, Tuyến, Phúc, Trung Anh, Nguyễn Minh Tự (20232059).</p>
+    <footer class="bg-dark text-white py-4 mt-auto">
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <span class="bg-primary rounded-3 px-2 py-1"><i class="bi bi-cpu-fill"></i></span>
+                    <span class="fw-bold fs-5">TechStore <span class="text-info">B2C</span></span>
                 </div>
-                <div class="col-md-6 text-md-end small text-secondary">
-                    <a href="{{ url('/api/v1/products') }}" class="text-info text-decoration-none me-3" target="_blank"><i class="bi bi-braces me-1"></i>REST API v1 (/products)</a>
-                    <a href="{{ url('/api/v1/stats') }}" class="text-info text-decoration-none me-3" target="_blank"><i class="bi bi-graph-up me-1"></i>API /stats</a>
-                    <span>Laravel 9 MVC • MySQL InnoDB</span>
-                </div>
+                <p class="small text-white-50 mb-3" style="line-height:1.7">
+                Cửa hàng đồ công nghệ chính hãng: điện thoại, laptop, tablet và phụ kiện.
+                Bảo hành RMA 12–36 tháng, giao hàng nhanh toàn quốc.
+                </p>
+            </div>
+
+            <div class="col-lg-2 col-md-6 col-6">
+                <h6 class="fw-bold text-uppercase small mb-3">Danh mục</h6>
+                <ul class="list-unstyled small mb-0" style="line-height:2.1">
+                    <li><a href="{{ route('products.index', ['category' => 'dien-thoai']) }}" class="text-white-50 text-decoration-none">Điện thoại</a></li>
+                    <li><a href="{{ route('products.index', ['category' => 'laptop']) }}" class="text-white-50 text-decoration-none">Laptop</a></li>
+                    <li><a href="{{ route('products.index', ['category' => 'tablet']) }}" class="text-white-50 text-decoration-none">Tablet</a></li>
+                    <li><a href="{{ route('products.index', ['category' => 'phu-kien']) }}" class="text-white-50 text-decoration-none">Phụ kiện</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-2 col-md-6 col-6">
+                <h6 class="fw-bold text-uppercase small mb-3">Hỗ trợ</h6>
+                <ul class="list-unstyled small mb-0" style="line-height:2.1">
+                    <li><a href="{{ ts_route('warranties.index') }}" class="text-white-50 text-decoration-none">Chính sách bảo hành &amp; RMA</a></li>
+                    <li><a href="{{ ts_route('orders.index') }}" class="text-white-50 text-decoration-none">Theo dõi đơn hàng</a></li>
+                    <li><a href="{{ ts_route('ai_advisor.index') }}" class="text-white-50 text-decoration-none">Trợ lý AI tư vấn chọn máy</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-4 col-md-12">
+                <h6 class="fw-bold text-uppercase small mb-3">Liên hệ</h6>
+                <ul class="list-unstyled small mb-0 text-white-50" style="line-height:2.1">
+                    <li><i class="bi bi-geo-alt me-2"></i>Hà Nội, Việt Nam</li>
+                    <li><i class="bi bi-telephone me-2"></i>1900 6868</li>
+                    <li><i class="bi bi-envelope me-2"></i>support@techstore.vn</li>
+                </ul>
             </div>
         </div>
-    </footer>
+
+        <hr class="border-secondary my-4">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small text-white-50">
+            <span>© {{ date('Y') }} TechStore B2C</span>
+            <div class="d-flex align-items-center gap-3">
+                <a href="{{ url('/api/v1/products') }}" class="text-info text-decoration-none" target="_blank"><i class="bi bi-braces me-1"></i>REST API v1 (/products)</a>
+                <a href="{{ url('/api/v1/stats') }}" class="text-info text-decoration-none" target="_blank"><i class="bi bi-graph-up me-1"></i>API /stats</a>
+            </div>
+        </div>
+    </div>
+</footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     @stack('scripts')
