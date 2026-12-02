@@ -305,6 +305,25 @@ class CheckoutController extends Controller
         return view('checkout.payment', compact('order', 'qrUrl'));
     }
 
+    /** Poll trạng thái thanh toán cho trang QR; không tự xác minh giao dịch ngân hàng. */
+    public function paymentStatus(Order $order)
+    {
+        if ($redirect = $this->ensureCustomer()) {
+            return response()->json(['message' => 'Unauthorized'], 401);
+        }
+
+        abort_unless((int) $order->user_id === (int) Auth::id(), 404);
+        abort_unless($order->payment_method === 'qr_transfer', 404);
+
+        $order->refresh();
+
+        return response()->json([
+            'payment_status' => $order->payment_status,
+            'order_status' => $order->status,
+            'order_code' => $order->order_code,
+        ]);
+    }
+
     public function result(Order $order)
     {
         if ($redirect = $this->ensureCustomer()) {
