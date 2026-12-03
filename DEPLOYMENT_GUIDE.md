@@ -80,6 +80,7 @@ Dự án đã tích hợp sẵn **Render Blueprint** (`render.yaml`), `Dockerfil
 3. Render tự động khởi tạo **PostgreSQL Free (`techstore-db`)** và **Web Service Docker (`techstore-b2c`, region Singapore)**:
    - Tự sinh `APP_KEY` chuẩn AES-256 (`base64:`), bật `FORCE_HTTPS=true`, `SESSION_SECURE_COOKIE=true`, `TrustProxies='*'` và header HSTS.
    - Khi container khởi động lần đầu: tự chạy `php artisan migrate --force`, tự nạp 16 sản phẩm + 16 ảnh thật + tài khoản demo (`User::count() === 0`), cache cấu hình/route/view và kiểm tra sống qua endpoint `/health`.
+- **Địa chỉ Website đã triển khai thực tế (Live HTTPS + HSTS):** `https://techstore-b2c.onrender.com/` (Health check: `https://techstore-b2c.onrender.com/health` trả `HTTP 200`, `Strict-Transport-Security: max-age=31536000; includeSubDomains`).
 
 ---
 

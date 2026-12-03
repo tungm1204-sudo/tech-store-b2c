@@ -4,7 +4,8 @@
 > **Đề tài**: Development of a B2C E-Commerce Website selling Tech Gadgets (Hệ thống thương mại điện tử B2C chuyên kinh doanh thiết bị công nghệ & phụ kiện cao cấp)  
 > **Nhóm thực hiện**: Nhóm 5  
 > **Thành viên phụ trách Git & CSDL**: Nguyễn Minh Tự (MSSV: 20232059)  
-> **Repository GitHub**: [https://github.com/tungm1204-sudo/tech-store-b2c](https://github.com/tungm1204-sudo/tech-store-b2c)
+> **Repository GitHub**: [https://github.com/tungm1204-sudo/tech-store-b2c](https://github.com/tungm1204-sudo/tech-store-b2c)  
+> **Live Demo (Render — HTTPS + PostgreSQL)**: [https://techstore-b2c.onrender.com/](https://techstore-b2c.onrender.com/) (Health check: [`/health`](https://techstore-b2c.onrender.com/health))
 
 ---
 
@@ -171,6 +172,7 @@ tech-store/
 
 1. **Báo cáo Kiểm thử Tổng hợp (PHPUnit, JMeter, OWASP ZAP):** [`docs/testing/TESTING_REPORT.md`](docs/testing/TESTING_REPORT.md)
 2. **Báo cáo Kết quả Quét OWASP ZAP 2.17.1 (0 High/Medium/Low):** [`docs/testing/zap_report_after_fix.html`](docs/testing/zap_report_after_fix.html)
+3. **Triển khai thực tế trên Host (Render — Docker + PostgreSQL + HTTPS/HSTS):** [https://techstore-b2c.onrender.com/](https://techstore-b2c.onrender.com/) (xem cấu hình tại [`render.yaml`](render.yaml), [`Dockerfile`](Dockerfile) và [`DEPLOYMENT_GUIDE.md`](DEPLOYMENT_GUIDE.md))
 
 ---
 *© 2026 Nhóm 5 - Mọi đóng góp xin liên hệ Nguyễn Minh Tự (nguyenminhtu1242005@gmail.com).*
