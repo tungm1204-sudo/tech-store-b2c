@@ -75,12 +75,26 @@ Trước và sau khi chạy OWASP ZAP, nhóm đã thực hiện 3 đợt gia c�
 | 10 | **Info** | **Session Management Response Identified (149)** | ZAP nhận diện cookie phiên `techstore_b2c_session` (bình thường). | Cookie được mã hóa AES-256 (`SESSION_ENCRYPT=true`), `HttpOnly`, `SameSite=Lax`, regenerate session ID khi login/đổi mật khẩu. | **Ghi nhận** (đã bảo vệ session) |
 | 11 | **Info** | **User Controllable HTML Element Attribute (Potential XSS) (69)** | ZAP đánh dấu các thuộc tính HTML có giá trị lấy từ query tìm kiếm/bộ lọc (VD: `value="{{ request('q') }}"`). | Toàn bộ đầu ra đều đi qua auto-escape `{{ }}` của Blade Template kết hợp CSP `script-src 'self' 'nonce-...'` nên không thể tiêm XSS. | **Ghi nhận** (đã escape XSS) |
 
-### 3.3. Kết quả quét lại OWASP ZAP (Sau khi khắc phục)
+### 3.3. Kết quả quét lại OWASP ZAP (Sau khi khắc phục — Sạch 0 High / 0 Medium / 0 Low)
 
-- **Trạng thái hiện tại:** Nhóm đang chạy quét lại OWASP ZAP đối với bản mã nguồn sau commit `4259cf9`.
-- Sau khi hoàn tất quét lại, xuất báo cáo từ OWASP ZAP (`Report` -> `Generate Report...`) và bổ sung vào:
-  - `docs/testing/screenshots/zap_alerts_after_fix.png` *(ảnh tab Alerts sau khi sửa)*
-  - `docs/testing/zap_report_after.html` *(báo cáo HTML gốc xuất trực tiếp từ OWASP ZAP)*
+- **Công cụ & Phiên bản:** OWASP ZAP `2.17.1` (ZAP by Checkmarx Scanning Report)
+- **Thời điểm quét lại:** `Thu 3 Dec 2026, 09:21:32` trên `http://127.0.0.1:8000` (sau commit `4259cf9`)
+- **Phạm vi:** `182` endpoints được quét; bao gồm toàn bộ mức rủi ro (`High, Medium, Low, Informational`, không loại trừ mức nào — `Excluded: None`)
+- **Báo cáo HTML gốc xuất trực tiếp từ ZAP:** [zap_report_after_fix.html](zap_report_after_fix.html)
+
+| Mức độ rủi ro | Trước khi khắc phục (Lần 1) | Sau khi khắc phục (Lần 2) | Kết quả |
+| :--- | :---: | :---: | :--- |
+| **High** | `1` nhóm *(SQL Injection — 6 vị trí)* | **`0` (0.0%)** | Sạch hoàn toàn |
+| **Medium** | `3` nhóm *(CSP script/style unsafe-inline, SRI Missing)* | **`0` (0.0%)** | Sạch hoàn toàn |
+| **Low** | `4` nhóm *(Cross-Domain JS, Cookie No HttpOnly, Big Redirect, nosniff)* | **`0` (0.0%)** | Sạch hoàn toàn |
+| **Informational** | `3` nhóm | `5` nhóm *(100% — chỉ báo thông tin)* | Không có lỗ hổng bảo mật |
+
+**Chi tiết 5 mục Informational còn lại ở lần quét sau khi sửa:**
+1. `Authentication Request Identified` (1) — nhận diện form đăng nhập `/login` (đã khóa brute-force 5 lần / 60s).
+2. `Information Disclosure - Suspicious Comments` (1) — kích hoạt trên trang lỗi debug `405 Method Not Allowed` (`GET /cart/items`) do môi trường local đang để `APP_DEBUG=true` (Laravel Ignition UI chứa chữ `TODO` trong bundle JS); tự động biến mất khi chuyển `APP_DEBUG=false` ở Production.
+3. `Modern Web Application` (1) — nhận diện ứng dụng web hiện đại (bình thường).
+4. `Session Management Response Identified` (149) — nhận diện session cookie đã mã hóa + `HttpOnly` + `SameSite=Lax`.
+5. `User Controllable HTML Element Attribute (Potential XSS)` (69) — nhận diện thuộc tính HTML phản hồi query tìm kiếm (đã escape XSS hoàn toàn qua Blade `{{ }}` và CSP `script-src 'self' 'nonce-...'`).
 
 ---
 
