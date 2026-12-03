@@ -158,7 +158,6 @@ tech-store/
 │   ├── orders/                         # Quản lý & tra cứu đơn hàng
 │   └── admin/                          # Dashboard biểu đồ, đơn hàng, kho, RBAC
 ├── docs/
-│   ├── BAO_CAO_CA_NHAN_NGUYEN_MINH_TU.md # Báo cáo tổng kết phần việc cá nhân
 │   └── testing/                        # Báo cáo & minh chứng PHPUnit / JMeter / OWASP ZAP
 ├── tests/
 │   ├── Feature/                        # Bộ kiểm thử tích hợp & SecurityAuditTest.php
@@ -168,11 +167,10 @@ tech-store/
 
 ---
 
-## 📜 Tài Liệu Kiểm Thử & Báo Cáo Cá Nhân
+## 📜 Tài Liệu & Minh Chứng Kiểm Thử
 
 1. **Báo cáo Kiểm thử Tổng hợp (PHPUnit, JMeter, OWASP ZAP):** [`docs/testing/TESTING_REPORT.md`](docs/testing/TESTING_REPORT.md)
 2. **Báo cáo Kết quả Quét OWASP ZAP 2.17.1 (0 High/Medium/Low):** [`docs/testing/zap_report_after_fix.html`](docs/testing/zap_report_after_fix.html)
-3. **Báo cáo Công việc Cá nhân — Nguyễn Minh Tự (MSSV: 20232059):** [`docs/BAO_CAO_CA_NHAN_NGUYEN_MINH_TU.md`](docs/BAO_CAO_CA_NHAN_NGUYEN_MINH_TU.md)
 
 ---
 *© 2026 Nhóm 5 - Mọi đóng góp xin liên hệ Nguyễn Minh Tự (nguyenminhtu1242005@gmail.com).*
