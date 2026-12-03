@@ -49,9 +49,9 @@ RUN composer dump-autoload --optimize --no-dev \
     && cp docker/render-entrypoint.sh /usr/local/bin/render-entrypoint.sh \
     && sed -i 's/\r$//' /usr/local/bin/render-entrypoint.sh \
     && chmod +x /usr/local/bin/render-entrypoint.sh \
-    && mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache/data storage/logs bootstrap/cache \
-    && chown -R www-data:www-data storage bootstrap/cache \
-    && chmod -R 775 storage bootstrap/cache
+    && mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache/data storage/logs storage/app/public/rma-evidence public/images/products bootstrap/cache \
+    && chown -R www-data:www-data storage public/images/products bootstrap/cache \
+    && chmod -R 775 storage public/images/products bootstrap/cache
 
 EXPOSE 10000
 

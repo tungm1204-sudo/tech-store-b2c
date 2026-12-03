@@ -58,7 +58,7 @@ class TechStoreApiController extends Controller
         }
         if (! empty($filters['q'])) {
             $keyword = trim($filters['q']);
-            $query->where('name', 'like', '%' . $keyword . '%');
+            $query->where('name', ts_like_operator(), '%' . $keyword . '%');
         }
 
         return response()->json([

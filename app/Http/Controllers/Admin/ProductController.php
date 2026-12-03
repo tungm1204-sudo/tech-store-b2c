@@ -23,7 +23,7 @@ class ProductController extends Controller
     {
         $products = Product::with(['brand', 'category'])
             ->when($request->filled('q'), function ($q) use ($request) {
-                $q->where('name', 'like', '%' . $request->q . '%');
+                $q->where('name', ts_like_operator(), '%' . $request->q . '%');
             })
             ->orderByDesc('id')
             ->paginate(15)

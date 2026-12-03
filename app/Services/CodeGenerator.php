@@ -19,7 +19,7 @@ class CodeGenerator
         $stem = $prefix . '-' . now()->format('Ymd') . '-';
 
         $last = $modelClass::query()
-            ->where($column, 'like', $stem . '%')
+            ->where($column, ts_like_operator(), $stem . '%')
             ->orderByDesc($column)
             ->lockForUpdate()
             ->value($column);

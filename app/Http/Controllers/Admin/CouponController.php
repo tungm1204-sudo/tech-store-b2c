@@ -15,7 +15,7 @@ class CouponController extends Controller
     public function index(Request $request)
     {
         $coupons = Coupon::query()
-            ->when($request->filled('q'), fn($q) => $q->where('code', 'like', '%' . strtoupper(trim($request->q)) . '%'))
+            ->when($request->filled('q'), fn($q) => $q->where('code', ts_like_operator(), '%' . strtoupper(trim($request->q)) . '%'))
             ->latest('id')
             ->paginate(15)
             ->appends($request->query());

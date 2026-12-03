@@ -26,10 +26,11 @@ class OrderManagementController extends Controller
             ->when($request->filled('payment_status'), fn ($q) => $q->where('payment_status', $request->input('payment_status')))
             ->when($request->filled('q'), function ($q) use ($request) {
                 $kw = trim($request->input('q'));
-                $q->where(function ($w) use ($kw) {
-                    $w->where('order_code', 'like', "%{$kw}%")
-                      ->orWhere('customer_name', 'like', "%{$kw}%")
-                      ->orWhere('customer_phone', 'like', "%{$kw}%");
+                $like = ts_like_operator();
+                $q->where(function ($w) use ($kw, $like) {
+                    $w->where('order_code', $like, "%{$kw}%")
+                      ->orWhere('customer_name', $like, "%{$kw}%")
+                      ->orWhere('customer_phone', $like, "%{$kw}%");
                 });
             })
             ->latest()

@@ -37,10 +37,11 @@ class UserController extends Controller
 
         if ($request->filled('q')) {
             $kw = trim((string) $request->q);
-            $query->where(function ($sub) use ($kw) {
-                $sub->where('name', 'like', "%{$kw}%")
-                    ->orWhere('email', 'like', "%{$kw}%")
-                    ->orWhere('phone', 'like', "%{$kw}%");
+            $like = ts_like_operator();
+            $query->where(function ($sub) use ($kw, $like) {
+                $sub->where('name', $like, "%{$kw}%")
+                    ->orWhere('email', $like, "%{$kw}%")
+                    ->orWhere('phone', $like, "%{$kw}%");
             });
         }
 

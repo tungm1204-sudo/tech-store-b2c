@@ -10,9 +10,12 @@ sed -i "s/Listen 80/Listen ${PORT_NUM}/g" /etc/apache2/ports.conf || true
 sed -i "s/<VirtualHost \*:[0-9]\+>/<VirtualHost *:${PORT_NUM}>/g" /etc/apache2/sites-available/000-default.conf || true
 
 # Ensure writable Laravel runtime directories exist
-mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache/data storage/logs bootstrap/cache
-chown -R www-data:www-data storage bootstrap/cache
-chmod -R 775 storage bootstrap/cache
+mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache/data storage/logs storage/app/public/rma-evidence public/images/products bootstrap/cache
+chown -R www-data:www-data storage public/images/products bootstrap/cache
+chmod -R 775 storage public/images/products bootstrap/cache
+if [ ! -L public/storage ]; then
+    php artisan storage:link || true
+fi
 
 # Auto-populate APP_URL from Render external URL if not explicitly set
 if [ -z "${APP_URL:-}" ] && [ -n "${RENDER_EXTERNAL_URL:-}" ]; then

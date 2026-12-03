@@ -26,8 +26,9 @@ class WarrantyManagementController extends Controller
             ->when($request->filled('status'), fn ($q) => $q->where('status', $request->input('status')))
             ->when($request->filled('q'), function ($q) use ($request) {
                 $kw = trim($request->input('q'));
-                $q->where(function ($w) use ($kw) {
-                    $w->where('rma_code', 'like', "%{$kw}%")->orWhere('serial_number', 'like', "%{$kw}%");
+                $like = ts_like_operator();
+                $q->where(function ($w) use ($kw, $like) {
+                    $w->where('rma_code', $like, "%{$kw}%")->orWhere('serial_number', $like, "%{$kw}%");
                 });
             })
             ->latest()

@@ -1,5 +1,5 @@
 <IfModule mod_headers.c>
-    Header always set X-Content-Type-Options "nosniff"
+    Header set X-Content-Type-Options "nosniff"
     Header always unset X-Powered-By
 </IfModule>
 

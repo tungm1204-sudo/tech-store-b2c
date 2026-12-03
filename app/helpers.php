@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
 if (! function_exists('ts_route')) {
@@ -22,5 +23,12 @@ if (! function_exists('ts_route')) {
         }
 
         return '#';
+    }
+}
+
+if (! function_exists('ts_like_operator')) {
+    function ts_like_operator(): string
+    {
+        return DB::getDriverName() === 'pgsql' ? 'ilike' : 'like';
     }
 }

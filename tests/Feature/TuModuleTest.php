@@ -133,4 +133,43 @@ class TuModuleTest extends TestCase
             ->assertSee('Danh mục nổi bật')
             ->assertSee('Trả góp 0%');
     }
+
+    public function test_case_insensitive_search_and_admin_edit_routes()
+    {
+        $this->assertContains(ts_like_operator(), ['like', 'ilike']);
+
+        $this->get('/products?q=macbook')
+            ->assertStatus(200)
+            ->assertSee('MacBook');
+
+        $this->get('/products?q=iphone')
+            ->assertStatus(200)
+            ->assertSee('iPhone');
+
+        $this->get('/api/v1/products?q=macbook')
+            ->assertStatus(200)
+            ->assertSee('MacBook');
+
+        $admin = User::where('role', 'admin')->first();
+        $brand = \App\Models\Brand::first();
+        $category = \App\Models\Category::first();
+        $product = Product::first();
+        $coupon = \App\Models\Coupon::first();
+
+        foreach (['vi', 'en'] as $loc) {
+            $this->actingAs($admin)->get('/locale/' . $loc)->assertStatus(302);
+            if ($brand) {
+                $this->actingAs($admin)->get('/admin/brands/' . $brand->id . '/edit')->assertStatus(200);
+            }
+            if ($category) {
+                $this->actingAs($admin)->get('/admin/categories/' . $category->id . '/edit')->assertStatus(200);
+            }
+            if ($product) {
+                $this->actingAs($admin)->get('/admin/products/' . $product->id . '/edit')->assertStatus(200);
+            }
+            if ($coupon) {
+                $this->actingAs($admin)->get('/admin/coupons/' . $coupon->id . '/edit')->assertStatus(200);
+            }
+        }
+    }
 }

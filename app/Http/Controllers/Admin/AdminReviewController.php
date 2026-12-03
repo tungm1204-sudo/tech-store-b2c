@@ -30,11 +30,12 @@ class AdminReviewController extends Controller
         }
         if ($request->filled('q')) {
             $q = trim($request->q);
-            $query->where(function ($sub) use ($q) {
-                $sub->where('comment', 'like', "%{$q}%")
-                    ->orWhere('title', 'like', "%{$q}%")
-                    ->orWhereHas('product', fn ($p) => $p->where('name', 'like', "%{$q}%"))
-                    ->orWhereHas('user', fn ($u) => $u->where('name', 'like', "%{$q}%"));
+            $like = ts_like_operator();
+            $query->where(function ($sub) use ($q, $like) {
+                $sub->where('comment', $like, "%{$q}%")
+                    ->orWhere('title', $like, "%{$q}%")
+                    ->orWhereHas('product', fn ($p) => $p->where('name', $like, "%{$q}%"))
+                    ->orWhereHas('user', fn ($u) => $u->where('name', $like, "%{$q}%"));
             });
         }
 

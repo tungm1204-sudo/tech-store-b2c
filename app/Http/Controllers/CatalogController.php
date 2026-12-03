@@ -35,14 +35,16 @@ class CatalogController extends Controller
             ->withAvg('approvedReviews', 'rating')
             ->where('is_active', true);
 
+        $like = ts_like_operator();
+
         $kw = null;
         if ($request->filled('q') && is_string($request->q)) {
             $kw = trim($request->q);
             if ($kw !== '') {
-                $query->where(function ($sub) use ($kw) {
-                    $sub->where('name', 'like', '%' . $kw . '%')
-                        ->orWhere('sku', 'like', '%' . $kw . '%')
-                        ->orWhere('cpu', 'like', '%' . $kw . '%');
+                $query->where(function ($sub) use ($kw, $like) {
+                    $sub->where('name', $like, '%' . $kw . '%')
+                        ->orWhere('sku', $like, '%' . $kw . '%')
+                        ->orWhere('cpu', $like, '%' . $kw . '%');
                 });
             }
         }
@@ -97,28 +99,28 @@ class CatalogController extends Controller
         // Dung lượng: khớp đầu chuỗi rom, ví dụ "512GB" khớp "512GB SSD"
         $query->when(
             is_string($request->storage) && in_array($request->storage, self::STORAGE_OPTIONS, true),
-            function ($q) use ($request) {
-                $q->where('rom', 'like', $request->storage . '%');
+            function ($q) use ($request, $like) {
+                $q->where('rom', $like, $request->storage . '%');
             }
         );
 
         // SSD: rom có chứa SSD hoặc NVMe
-        $query->when($request->boolean('ssd'), function ($q) {
-            $q->where(function ($s) {
-                $s->where('rom', 'like', '%SSD%')->orWhere('rom', 'like', '%NVMe%');
+        $query->when($request->boolean('ssd'), function ($q) use ($like) {
+            $q->where(function ($s) use ($like) {
+                $s->where('rom', $like, '%SSD%')->orWhere('rom', $like, '%NVMe%');
             });
         });
 
         // Màu: tìm từ khóa trong tên biến thể
         $query->when(
             is_string($request->color) && isset(self::COLOR_OPTIONS[$request->color]),
-            function ($q) use ($request) {
+            function ($q) use ($request, $like) {
                 $keywords = self::COLOR_OPTIONS[$request->color];
 
-                $q->whereHas('variants', function ($v) use ($keywords) {
-                    $v->where(function ($w) use ($keywords) {
+                $q->whereHas('variants', function ($v) use ($keywords, $like) {
+                    $v->where(function ($w) use ($keywords, $like) {
                         foreach ($keywords as $keyword) {
-                            $w->orWhere('variant_name', 'like', '%' . $keyword . '%');
+                            $w->orWhere('variant_name', $like, '%' . $keyword . '%');
                         }
                     });
                 });
