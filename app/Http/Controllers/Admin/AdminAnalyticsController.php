@@ -108,6 +108,14 @@ class AdminAnalyticsController extends Controller
             ];
         }
 
+        if (app()->getLocale() === 'en') {
+            $translator = app(\App\Services\UiTranslator::class);
+            $trendLabels = array_map(fn ($lbl) => $translator->translateText($lbl), $trendLabels);
+            $categoryStats = $categoryStats->map(fn ($row) => ['name' => $translator->translateText($row['name']), 'revenue' => $row['revenue']]);
+            $orderStatusStats = $orderStatusStats->map(fn ($row) => ['label' => $translator->translateText($row['label']), 'count' => $row['count']]);
+            $ratingStats = array_map(fn ($row) => ['label' => $translator->translateText($row['label']), 'count' => $row['count']], $ratingStats);
+        }
+
         $availableYears = Order::all(['created_at'])
             ->map(fn ($o) => $o->created_at->year)
             ->unique()

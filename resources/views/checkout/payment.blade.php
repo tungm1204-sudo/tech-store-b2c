@@ -277,16 +277,16 @@
             if (data.payment_status === 'paid') {
                 stopped = true;
                 notice.className = 'alert alert-success mt-4 mb-0 rounded-3';
-                notice.textContent = 'Thanh toán đã được xác nhận. Đang mở kết quả đơn hàng…';
+                notice.textContent = @json(app()->getLocale() === 'en' ? 'Payment confirmed. Opening order result…' : 'Thanh toán đã được xác nhận. Đang mở kết quả đơn hàng…');
                 window.location.href = resultUrl;
             } else if (data.payment_status === 'refunded') {
                 stopped = true;
                 notice.className = 'alert alert-info mt-4 mb-0 rounded-3';
-                notice.textContent = 'Khoản thanh toán của đơn hàng đã được hoàn.';
+                notice.textContent = @json(app()->getLocale() === 'en' ? 'Order payment has been refunded.' : 'Khoản thanh toán của đơn hàng đã được hoàn.');
             } else if (data.order_status === 'cancelled') {
                 stopped = true;
                 notice.className = 'alert alert-warning mt-4 mb-0 rounded-3';
-                notice.textContent = 'Đơn hàng đã bị hủy.';
+                notice.textContent = @json(app()->getLocale() === 'en' ? 'Order has been cancelled.' : 'Đơn hàng đã bị hủy.');
             }
         } catch (error) {
             // Giữ trang thanh toán dùng được khi kết nối tạm gián đoạn.

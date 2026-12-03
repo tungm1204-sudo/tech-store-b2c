@@ -422,7 +422,7 @@ new Chart(document.getElementById('revenueTrendChart'), {
         labels: trendLabels,
         datasets: [
             {
-                label: 'Doanh thu (VNĐ)',
+                label: @json(app()->getLocale() === 'en' ? 'Revenue (VND)' : 'Doanh thu (VNĐ)'),
                 data: trendRevenues,
                 backgroundColor: 'rgba(37, 99, 235, 0.82)',
                 hoverBackgroundColor: '#1d4ed8',
@@ -431,7 +431,7 @@ new Chart(document.getElementById('revenueTrendChart'), {
                 yAxisID: 'y',
             },
             {
-                label: 'Số đơn hàng',
+                label: @json(app()->getLocale() === 'en' ? 'Orders' : 'Số đơn hàng'),
                 data: trendCounts,
                 type: 'line',
                 borderColor: '#f59e0b',
@@ -453,8 +453,8 @@ new Chart(document.getElementById('revenueTrendChart'), {
                 ...cleanTooltip,
                 callbacks: {
                     label: (ctx) => ctx.datasetIndex === 0
-                        ? ` Doanh thu: ${vndFormatter.format(ctx.parsed.y)}₫`
-                        : ` Số đơn: ${ctx.parsed.y} đơn`
+                        ? ` ${@json(app()->getLocale() === 'en' ? 'Revenue' : 'Doanh thu')}: ${vndFormatter.format(ctx.parsed.y)}₫`
+                        : ` ${@json(app()->getLocale() === 'en' ? 'Orders' : 'Số đơn')}: ${ctx.parsed.y}${@json(app()->getLocale() === 'en' ? '' : ' đơn')}`
                 }
             }
         },
@@ -465,7 +465,7 @@ new Chart(document.getElementById('revenueTrendChart'), {
                 position: 'left',
                 grid: gridStyle,
                 ticks: {
-                    callback: (v) => v >= 1000000 ? (v / 1000000).toFixed(0) + 'tr' : (v >= 1000 ? (v / 1000).toFixed(0) + 'k' : v)
+                    callback: (v) => v >= 1000000 ? (v / 1000000).toFixed(0) + @json(app()->getLocale() === 'en' ? 'M' : 'tr') : (v >= 1000 ? (v / 1000).toFixed(0) + 'k' : v)
                 }
             },
             y1: {
@@ -510,7 +510,7 @@ new Chart(document.getElementById('topProductsChart'), {
     data: {
         labels: topLabels,
         datasets: [{
-            label: 'Đã bán',
+            label: @json(app()->getLocale() === 'en' ? 'Sold' : 'Đã bán'),
             data: topValues,
             backgroundColor: '#0ea5e9',
             borderRadius: 6,
@@ -537,7 +537,7 @@ new Chart(document.getElementById('orderStatusChart'), {
     data: {
         labels: statusLabels,
         datasets: [{
-            label: 'Số đơn',
+            label: @json(app()->getLocale() === 'en' ? 'Orders' : 'Số đơn'),
             data: statusValues,
             backgroundColor: ['#f59e0b', '#0ea5e9', '#4f46e5', '#64748b', '#10b981', '#e11d48'],
             borderRadius: 6,
@@ -560,7 +560,7 @@ new Chart(document.getElementById('ratingDistChart'), {
     data: {
         labels: ratingLabels,
         datasets: [{
-            label: 'Lượt đánh giá',
+            label: @json(app()->getLocale() === 'en' ? 'Reviews' : 'Lượt đánh giá'),
             data: ratingValues,
             backgroundColor: '#f59e0b',
             borderRadius: 6,

@@ -71,9 +71,13 @@ class TuModuleTest extends TestCase
 
     public function test_locale_switch_translates_home_page()
     {
+        $product = Product::first();
+        $admin = User::where('role', 'admin')->first();
+
         $this->get('/locale/en')->assertStatus(302);
-        $en = $this->get('/');
-        $en->assertStatus(200)
+
+        $this->get('/')
+            ->assertStatus(200)
             ->assertSee('<html lang="en">', false)
             ->assertSee('Genuine Tech.')
             ->assertSee('Explore Products')
@@ -81,9 +85,48 @@ class TuModuleTest extends TestCase
             ->assertSee('0% Installment')
             ->assertSee('Categories');
 
+        $this->get('/products')
+            ->assertStatus(200)
+            ->assertSee('Tech Gadgets Catalog')
+            ->assertSee('Advanced Filters')
+            ->assertSee('Apply Filters');
+
+        if ($product) {
+            $this->get('/products/' . $product->slug)
+                ->assertStatus(200)
+                ->assertSee('Add to Cart')
+                ->assertSee('Technical Specifications');
+        }
+
+        $this->get('/ai-advisor')
+            ->assertStatus(200)
+            ->assertSee('Smart Spec & Needs Compatibility Scoring')
+            ->assertSee('Analyze & Recommend Now');
+
+        $this->get('/login')
+            ->assertStatus(200)
+            ->assertSee('Welcome Back')
+            ->assertSee('Sign In to TechStore');
+
+        $this->get('/cart')
+            ->assertStatus(200)
+            ->assertSee('Your Shopping Cart')
+            ->assertSee('Continue Shopping');
+
+        if ($admin) {
+            $this->actingAs($admin)->get('/admin/dashboard')
+                ->assertStatus(200)
+                ->assertSee('<html lang="en">', false)
+                ->assertSee('Revenue &amp; Operations Analytics', false)
+                ->assertSee('Gross Valid Revenue')
+                ->assertSee('Revenue (VND)')
+                ->assertSee('Order Management')
+                ->assertSee('Low Stock Alerts');
+        }
+
         $this->get('/locale/vi')->assertStatus(302);
-        $vi = $this->get('/');
-        $vi->assertStatus(200)
+        $this->get('/')
+            ->assertStatus(200)
             ->assertSee('<html lang="vi">', false)
             ->assertSee('Công nghệ chính hãng.')
             ->assertSee('Khám phá sản phẩm')

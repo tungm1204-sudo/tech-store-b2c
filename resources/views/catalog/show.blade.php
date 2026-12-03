@@ -328,12 +328,12 @@ document.addEventListener('DOMContentLoaded', function () {
         livePrice.textContent = fmt.format(price) + '₫';
         if (liveInstallment) {
             const perMonth = Math.ceil(price / 12);
-            liveInstallment.innerHTML = '<i class="bi bi-credit-card me-1"></i>Trả góp 0%: từ ' + fmt.format(perMonth) + '₫/tháng';
+            liveInstallment.innerHTML = '<i class="bi bi-credit-card me-1"></i>' + @json(app()->getLocale() === 'en' ? '0% Installment: from ' : 'Trả góp 0%: từ ') + fmt.format(perMonth) + @json(app()->getLocale() === 'en' ? '₫/month' : '₫/tháng');
         }
         if (liveStock) {
             liveStock.innerHTML = stock > 0
-                ? '<span class="text-success fw-semibold"><i class="bi bi-check-circle-fill me-1"></i>Phiên bản còn ' + stock + ' sản phẩm</span>'
-                : '<span class="text-danger fw-semibold"><i class="bi bi-x-circle-fill me-1"></i>Phiên bản tạm hết hàng</span>';
+                ? '<span class="text-success fw-semibold"><i class="bi bi-check-circle-fill me-1"></i>' + @json(app()->getLocale() === 'en' ? 'Variant: ' : 'Phiên bản còn ') + stock + @json(app()->getLocale() === 'en' ? ' in stock' : ' sản phẩm') + '</span>'
+                : '<span class="text-danger fw-semibold"><i class="bi bi-x-circle-fill me-1"></i>' + @json(app()->getLocale() === 'en' ? 'Variant temporarily out of stock' : 'Phiên bản tạm hết hàng') + '</span>';
         }
         if (qtyInput && stock > 0) {
             qtyInput.max = stock;

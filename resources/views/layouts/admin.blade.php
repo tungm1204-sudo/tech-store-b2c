@@ -87,7 +87,7 @@
     }
 @endphp
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -387,6 +387,10 @@
             </div>
 
             <div class="d-flex align-items-center gap-2 gap-md-3 flex-shrink-0">
+                <div class="btn-group btn-group-sm" role="group" aria-label="Language switcher">
+                    <a href="{{ ts_route('locale.switch', 'vi') }}" class="btn {{ app()->getLocale() === 'vi' ? 'btn-primary' : 'btn-light border text-secondary' }}">VI</a>
+                    <a href="{{ ts_route('locale.switch', 'en') }}" class="btn {{ app()->getLocale() === 'en' ? 'btn-primary' : 'btn-light border text-secondary' }}">EN</a>
+                </div>
                 <a href="{{ ts_route('home') }}" class="btn btn-sm btn-light border text-secondary d-inline-flex align-items-center gap-1" title="Về trang cửa hàng">
                     <i class="bi bi-shop"></i>
                     <span class="d-none d-md-inline">Cửa hàng</span>
