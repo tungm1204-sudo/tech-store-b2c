@@ -68,4 +68,26 @@ class TuModuleTest extends TestCase
             'rating' => 5,
         ]);
     }
+
+    public function test_locale_switch_translates_home_page()
+    {
+        $this->get('/locale/en')->assertStatus(302);
+        $en = $this->get('/');
+        $en->assertStatus(200)
+            ->assertSee('<html lang="en">', false)
+            ->assertSee('Genuine Tech.')
+            ->assertSee('Explore Products')
+            ->assertSee('Featured Categories')
+            ->assertSee('0% Installment')
+            ->assertSee('Categories');
+
+        $this->get('/locale/vi')->assertStatus(302);
+        $vi = $this->get('/');
+        $vi->assertStatus(200)
+            ->assertSee('<html lang="vi">', false)
+            ->assertSee('Công nghệ chính hãng.')
+            ->assertSee('Khám phá sản phẩm')
+            ->assertSee('Danh mục nổi bật')
+            ->assertSee('Trả góp 0%');
+    }
 }

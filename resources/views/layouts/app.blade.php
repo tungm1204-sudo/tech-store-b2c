@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'TechStore B2C - Cửa hàng Thiết bị Công nghệ Chính hãng')</title>
+    <title>@yield('title', __('shop.site_title'))</title>
     <link href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}" rel="stylesheet">
     <link href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}" rel="stylesheet">
     <style>
@@ -190,9 +190,9 @@
 <body class="d-flex flex-column min-vh-100">
     <div class="ts-topbar py-1">
         <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
-            <div><i class="bi bi-shield-check text-info me-1"></i> TechStore B2C - Đồ Công Nghệ Chính Hãng • Freeship đơn từ 5.000.000₫ • Bảo hành RMA 12-36 tháng</div>
+            <div><i class="bi bi-shield-check text-info me-1"></i> {{ __('shop.topbar_promo') }}</div>
             <div class="d-flex align-items-center gap-3">
-                <span>Ngôn ngữ:</span>
+                <span>{{ __('shop.language') }}</span>
                 <a href="{{ ts_route('locale.switch', 'vi') }}" class="text-decoration-none {{ app()->getLocale() === 'vi' ? 'text-info fw-bold' : 'text-light' }}">VI</a>
                 <span>/</span>
                 <a href="{{ ts_route('locale.switch', 'en') }}" class="text-decoration-none {{ app()->getLocale() === 'en' ? 'text-info fw-bold' : 'text-light' }}">EN</a>
@@ -217,10 +217,15 @@
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="{{ ts_route('products.index') }}" data-bs-toggle="dropdown">{{ __('shop.catalog') }}</a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item fw-semibold" href="{{ ts_route('products.index') }}">Tất cả thiết bị</a></li>
+                            <li><a class="dropdown-item fw-semibold" href="{{ ts_route('products.index') }}">{{ __('shop.all_devices') }}</a></li>
                             <li><hr class="dropdown-divider"></li>
                             @foreach($navCategories as $cat)
-                                <li><a class="dropdown-item" href="{{ ts_route('products.index', ['category' => $cat->slug]) }}"><i class="bi {{ $cat->icon }} me-2"></i>{{ $cat->name }}</a></li>
+                                @php
+                                    $catLabel = \Illuminate\Support\Facades\Lang::has('shop.cat_' . $cat->slug)
+                                        ? __('shop.cat_' . $cat->slug)
+                                        : $cat->name;
+                                @endphp
+                                <li><a class="dropdown-item" href="{{ ts_route('products.index', ['category' => $cat->slug]) }}"><i class="bi {{ $cat->icon }} me-2"></i>{{ $catLabel }}</a></li>
                             @endforeach
                         </ul>
                     </li>
@@ -233,8 +238,8 @@
 
                 <form action="{{ ts_route('products.index') }}" method="GET" class="d-flex me-lg-3 my-2 my-lg-0 ts-nav-search" role="search">
                     <div class="input-group input-group-sm">
-                        <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="{{ app()->getLocale() === 'en' ? 'Search Laptop, iPhone, Tablet...' : 'Tìm Laptop, iPhone, Tablet...' }}">
-                        <button class="btn btn-primary" type="submit" aria-label="Tìm kiếm"><i class="bi bi-search"></i></button>
+                        <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="{{ __('shop.search_placeholder') }}">
+                        <button class="btn btn-primary" type="submit" aria-label="{{ __('shop.search_label') }}"><i class="bi bi-search"></i></button>
                     </div>
                 </form>
 
@@ -252,12 +257,12 @@
                                 <i class="bi bi-person-circle me-1"></i>{{ Str::limit(auth()->user()->name, 16) }}
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end shadow">
-                                <li class="dropdown-header small text-muted">Vai trò: <span class="badge bg-secondary text-uppercase">{{ auth()->user()->role }}</span></li>
+                                <li class="dropdown-header small text-muted">{{ __('shop.role') }} <span class="badge bg-secondary text-uppercase">{{ auth()->user()->role }}</span></li>
                                 @if(auth()->user()->isStaffOrAdmin())
                                     <li><a class="dropdown-item fw-bold text-primary" href="{{ ts_route('admin.dashboard') }}"><i class="bi bi-speedometer2 me-2"></i>{{ __('shop.admin_panel') }}</a></li>
                                     <li><hr class="dropdown-divider"></li>
                                 @endif
-                                <li><a class="dropdown-item" href="{{ ts_route('profile.index') }}"><i class="bi bi-person-vcard me-2"></i>Hồ sơ & Sổ địa chỉ</a></li>
+                                <li><a class="dropdown-item" href="{{ ts_route('profile.index') }}"><i class="bi bi-person-vcard me-2"></i>{{ __('shop.profile_addresses') }}</a></li>
                                 <li><a class="dropdown-item" href="{{ ts_route('orders.index') }}"><i class="bi bi-bag-check me-2"></i>{{ __('shop.orders') }}</a></li>
                                 <li><a class="dropdown-item" href="{{ ts_route('warranties.index') }}"><i class="bi bi-tools me-2"></i>{{ __('shop.warranty') }}</a></li>
                                 <li><hr class="dropdown-divider"></li>
@@ -305,7 +310,7 @@
         @endif
         @if($errors->any())
             <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
-                <strong>Vui lòng kiểm tra lại dữ liệu:</strong>
+                <strong>{{ __('shop.check_input_error') }}</strong>
                 <ul class="mb-0 mt-1">
                     @foreach($errors->all() as $err)
                         <li>{{ $err }}</li>
@@ -327,34 +332,33 @@
                     <span class="fw-bold fs-5">TechStore <span class="text-info">B2C</span></span>
                 </div>
                 <p class="small text-white-50 mb-3" style="line-height:1.7">
-                Cửa hàng đồ công nghệ chính hãng: điện thoại, laptop, tablet và phụ kiện.
-                Bảo hành RMA 12–36 tháng, giao hàng nhanh toàn quốc.
+                {{ __('shop.footer_desc') }}
                 </p>
             </div>
 
             <div class="col-lg-2 col-md-6 col-6">
-                <h6 class="fw-bold text-uppercase small mb-3">Danh mục</h6>
+                <h6 class="fw-bold text-uppercase small mb-3">{{ __('shop.footer_categories') }}</h6>
                 <ul class="list-unstyled small mb-0" style="line-height:2.1">
-                    <li><a href="{{ route('products.index', ['category' => 'dien-thoai']) }}" class="text-white-50 text-decoration-none">Điện thoại</a></li>
-                    <li><a href="{{ route('products.index', ['category' => 'laptop']) }}" class="text-white-50 text-decoration-none">Laptop</a></li>
-                    <li><a href="{{ route('products.index', ['category' => 'tablet']) }}" class="text-white-50 text-decoration-none">Tablet</a></li>
-                    <li><a href="{{ route('products.index', ['category' => 'phu-kien']) }}" class="text-white-50 text-decoration-none">Phụ kiện</a></li>
+                    <li><a href="{{ route('products.index', ['category' => 'dien-thoai']) }}" class="text-white-50 text-decoration-none">{{ __('shop.cat_dien-thoai') }}</a></li>
+                    <li><a href="{{ route('products.index', ['category' => 'laptop']) }}" class="text-white-50 text-decoration-none">{{ __('shop.cat_laptop') }}</a></li>
+                    <li><a href="{{ route('products.index', ['category' => 'tablet']) }}" class="text-white-50 text-decoration-none">{{ __('shop.cat_tablet') }}</a></li>
+                    <li><a href="{{ route('products.index', ['category' => 'phu-kien']) }}" class="text-white-50 text-decoration-none">{{ __('shop.cat_phu-kien') }}</a></li>
                 </ul>
             </div>
 
             <div class="col-lg-2 col-md-6 col-6">
-                <h6 class="fw-bold text-uppercase small mb-3">Hỗ trợ</h6>
+                <h6 class="fw-bold text-uppercase small mb-3">{{ __('shop.footer_support') }}</h6>
                 <ul class="list-unstyled small mb-0" style="line-height:2.1">
-                    <li><a href="{{ ts_route('warranties.index') }}" class="text-white-50 text-decoration-none">Chính sách bảo hành &amp; RMA</a></li>
-                    <li><a href="{{ ts_route('orders.index') }}" class="text-white-50 text-decoration-none">Theo dõi đơn hàng</a></li>
-                    <li><a href="{{ ts_route('ai_advisor.index') }}" class="text-white-50 text-decoration-none">Trợ lý AI tư vấn chọn máy</a></li>
+                    <li><a href="{{ ts_route('warranties.index') }}" class="text-white-50 text-decoration-none">{{ __('shop.footer_warranty_policy') }}</a></li>
+                    <li><a href="{{ ts_route('orders.index') }}" class="text-white-50 text-decoration-none">{{ __('shop.footer_track_order') }}</a></li>
+                    <li><a href="{{ ts_route('ai_advisor.index') }}" class="text-white-50 text-decoration-none">{{ __('shop.footer_ai_link') }}</a></li>
                 </ul>
             </div>
 
             <div class="col-lg-4 col-md-12">
-                <h6 class="fw-bold text-uppercase small mb-3">Liên hệ</h6>
+                <h6 class="fw-bold text-uppercase small mb-3">{{ __('shop.footer_contact') }}</h6>
                 <ul class="list-unstyled small mb-0 text-white-50" style="line-height:2.1">
-                    <li><i class="bi bi-geo-alt me-2"></i>Hà Nội, Việt Nam</li>
+                    <li><i class="bi bi-geo-alt me-2"></i>{{ __('shop.footer_address') }}</li>
                     <li><i class="bi bi-telephone me-2"></i>1900 6868</li>
                     <li><i class="bi bi-envelope me-2"></i>support@techstore.vn</li>
                 </ul>
@@ -366,7 +370,7 @@
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small text-white-50">
             <span>© {{ date('Y') }} TechStore B2C</span>
             <div class="d-flex align-items-center gap-3">
-                <span><i class="bi bi-shield-lock me-1 text-info"></i>Thanh toán bảo mật · Hàng chính hãng 100%</span>
+                <span><i class="bi bi-shield-lock me-1 text-info"></i>{{ __('shop.footer_trust') }}</span>
             </div>
         </div>
     </div>

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'TechStore B2C - Cửa hàng Thiết bị Công nghệ Chính hãng')
+@section('title', __('shop.site_title'))
 
 @push('styles')
 <style>
@@ -158,20 +158,20 @@
                 <div class="row g-3 g-xl-4 align-items-center w-100 m-0">
                     <div class="col-md-7 px-0 pe-md-3">
                         <span class="badge bg-warning text-dark rounded-pill px-3 py-2 mb-3">
-                            <i class="bi bi-patch-check-fill me-1"></i>Chính hãng VN/A · Bảo hành 12–36 tháng
+                            <i class="bi bi-patch-check-fill me-1"></i>{{ __('shop.hero_badge') }}
                         </span>
                         <h1 class="ts-hero-title mb-3">
-                            Công nghệ chính hãng.<br>Chuẩn flagship mỗi ngày.
+                            {{ __('shop.hero_title_line1') }}<br>{{ __('shop.hero_title_line2') }}
                         </h1>
                         <p class="text-white-50 mb-4" style="font-size: 0.94rem; line-height: 1.55;">
-                            MacBook, iPhone, Galaxy S24 Ultra, Tablet OLED &amp; phụ kiện Hi-Res. Trả góp 0%, giao nhanh và kiểm tra kho trực tiếp.
+                            {{ __('shop.hero_desc') }}
                         </p>
                         <div class="d-flex flex-wrap gap-2">
                             <a href="{{ route('products.index') }}" class="btn btn-light rounded-pill px-3 px-sm-4 py-2 fw-semibold text-dark text-nowrap">
-                                Khám phá sản phẩm <i class="bi bi-arrow-right ms-1"></i>
+                                {{ __('shop.hero_cta_explore') }} <i class="bi bi-arrow-right ms-1"></i>
                             </a>
                             <a href="{{ ts_route('ai_advisor.index') }}" class="btn btn-outline-light rounded-pill px-3 px-sm-4 py-2 fw-semibold text-nowrap">
-                                <i class="bi bi-stars me-1 text-warning"></i>AI Tư vấn 30s
+                                <i class="bi bi-stars me-1 text-warning"></i>{{ __('shop.hero_cta_ai') }}
                             </a>
                         </div>
                     </div>
@@ -193,8 +193,8 @@
                                 </div>
                             </div>
                             <div class="d-flex justify-content-between align-items-center mt-2 pt-1 small text-white-50">
-                                <span><i class="bi bi-shield-check text-info me-1"></i>Freeship từ 5Tr</span>
-                                <span><i class="bi bi-qr-code text-warning me-1"></i>VietQR 24/7</span>
+                                <span><i class="bi bi-shield-check text-info me-1"></i>{{ __('shop.hero_freeship') }}</span>
+                                <span><i class="bi bi-qr-code text-warning me-1"></i>{{ __('shop.hero_vietqr') }}</span>
                             </div>
                         </div>
                     </div>
@@ -211,8 +211,8 @@
                 @endphp
                 <a href="{{ route('products.show', $heroDeal->slug) }}" class="ts-bento-side-deal p-3 p-xl-4 text-decoration-none text-dark flex-grow-1 d-flex flex-column justify-content-between">
                     <div class="d-flex justify-content-between align-items-center gap-2">
-                        <span class="badge bg-danger rounded-pill px-2 py-1"><i class="bi bi-fire me-1"></i>Deal Sốc -{{ $heroDeal->discount_percent }}%</span>
-                        <span class="small text-primary fw-semibold text-nowrap">Xem ngay <i class="bi bi-arrow-right"></i></span>
+                        <span class="badge bg-danger rounded-pill px-2 py-1"><i class="bi bi-fire me-1"></i>{{ __('shop.deal_badge') }} -{{ $heroDeal->discount_percent }}%</span>
+                        <span class="small text-primary fw-semibold text-nowrap">{{ __('shop.view_now') }} <i class="bi bi-arrow-right"></i></span>
                     </div>
                     <div class="d-flex align-items-center gap-3 mt-2 min-w-0">
                         <div class="bg-light rounded-3 p-1 flex-shrink-0 d-flex align-items-center justify-content-center" style="width: 88px; height: 88px; border: 1px solid #f1f5f9;">
@@ -235,13 +235,13 @@
                     <i class="bi bi-arrow-up-right-circle fs-5 text-white-50"></i>
                 </div>
                 <div class="my-2">
-                    <div class="fw-bold fs-6 mb-1 text-white">Chưa biết chọn máy nào?</div>
-                    <div class="small text-white-50">Chọn nhu cầu &amp; ngân sách, AI gợi ý cấu hình chuẩn nhất.</div>
+                    <div class="fw-bold fs-6 mb-1 text-white">{{ __('shop.ai_card_title') }}</div>
+                    <div class="small text-white-50">{{ __('shop.ai_card_desc') }}</div>
                 </div>
                 <div class="d-flex flex-wrap gap-1 mt-1">
-                    <span class="ts-ai-chip">Theo ngân sách</span>
-                    <span class="ts-ai-chip">Theo nhu cầu</span>
-                    <span class="ts-ai-chip">Gợi ý trong 30s</span>
+                    <span class="ts-ai-chip">{{ __('shop.ai_chip_budget') }}</span>
+                    <span class="ts-ai-chip">{{ __('shop.ai_chip_need') }}</span>
+                    <span class="ts-ai-chip">{{ __('shop.ai_chip_fast') }}</span>
                 </div>
             </a>
         </div>
@@ -253,8 +253,8 @@
             <div class="ts-trust-pill d-flex align-items-center gap-3">
                 <span class="ts-trust-icon bg-primary bg-opacity-10 text-primary"><i class="bi bi-patch-check-fill"></i></span>
                 <div>
-                    <div class="fw-bold small text-dark">100% Chính hãng</div>
-                    <div class="text-muted" style="font-size: 0.75rem;">Nguyên seal, VAT đầy đủ</div>
+                    <div class="fw-bold small text-dark">{{ __('shop.trust_1_title') }}</div>
+                    <div class="text-muted" style="font-size: 0.75rem;">{{ __('shop.trust_1_sub') }}</div>
                 </div>
             </div>
         </div>
@@ -262,8 +262,8 @@
             <div class="ts-trust-pill d-flex align-items-center gap-3">
                 <span class="ts-trust-icon bg-success bg-opacity-10 text-success"><i class="bi bi-truck"></i></span>
                 <div>
-                    <div class="fw-bold small text-dark">Freeship toàn quốc</div>
-                    <div class="text-muted" style="font-size: 0.75rem;">Miễn phí đơn từ 5.000.000₫</div>
+                    <div class="fw-bold small text-dark">{{ __('shop.trust_2_title') }}</div>
+                    <div class="text-muted" style="font-size: 0.75rem;">{{ __('shop.trust_2_sub') }}</div>
                 </div>
             </div>
         </div>
@@ -271,8 +271,8 @@
             <div class="ts-trust-pill d-flex align-items-center gap-3">
                 <span class="ts-trust-icon bg-warning bg-opacity-10 text-warning"><i class="bi bi-tools"></i></span>
                 <div>
-                    <div class="fw-bold small text-dark">Bảo hành &amp; Đổi trả</div>
-                    <div class="text-muted" style="font-size: 0.75rem;">RMA minh bạch 12–36 tháng</div>
+                    <div class="fw-bold small text-dark">{{ __('shop.trust_3_title') }}</div>
+                    <div class="text-muted" style="font-size: 0.75rem;">{{ __('shop.trust_3_sub') }}</div>
                 </div>
             </div>
         </div>
@@ -280,8 +280,8 @@
             <div class="ts-trust-pill d-flex align-items-center gap-3">
                 <span class="ts-trust-icon bg-info bg-opacity-10 text-info"><i class="bi bi-qr-code-scan"></i></span>
                 <div>
-                    <div class="fw-bold small text-dark">VietQR &amp; COD</div>
-                    <div class="text-muted" style="font-size: 0.75rem;">Thanh toán nhanh bảo mật</div>
+                    <div class="fw-bold small text-dark">{{ __('shop.trust_4_title') }}</div>
+                    <div class="text-muted" style="font-size: 0.75rem;">{{ __('shop.trust_4_sub') }}</div>
                 </div>
             </div>
         </div>
@@ -290,7 +290,7 @@
     {{-- 3. Interactive Brand Bar --}}
     @if ($brands->isNotEmpty())
         <div class="d-flex align-items-center flex-wrap gap-2 mb-4">
-            <span class="small fw-bold text-uppercase text-muted me-1">Thương hiệu:</span>
+            <span class="small fw-bold text-uppercase text-muted me-1">{{ __('shop.brands_label') }}</span>
             @foreach ($brands as $b)
                 <a href="{{ route('products.index', ['brand' => [$b->id]]) }}" class="ts-brand-pill">
                     <span>{{ $b->name }}</span>
@@ -304,8 +304,8 @@
     @if ($categories->isNotEmpty())
         <section class="mb-5">
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h5 class="fw-bold mb-0"><i class="bi bi-grid-fill text-primary me-2"></i>Danh mục nổi bật</h5>
-                <a href="{{ route('products.index') }}" class="small fw-semibold text-decoration-none">Xem toàn bộ →</a>
+                <h5 class="fw-bold mb-0"><i class="bi bi-grid-fill text-primary me-2"></i>{{ __('shop.featured_categories') }}</h5>
+                <a href="{{ route('products.index') }}" class="small fw-semibold text-decoration-none">{{ __('shop.view_all_arrow') }}</a>
             </div>
             <div class="row row-cols-2 row-cols-md-4 g-3">
                 @foreach ($categories as $category)
@@ -314,20 +314,23 @@
                         $thumbSrc = $thumb
                             ? (\Illuminate\Support\Str::startsWith($thumb, ['http://', 'https://']) ? $thumb : asset(ltrim($thumb, '/')))
                             : null;
+                        $categoryLabel = \Illuminate\Support\Facades\Lang::has('shop.cat_' . $category->slug)
+                            ? __('shop.cat_' . $category->slug)
+                            : $category->name;
                     @endphp
                     <div class="col">
                         <a href="{{ route('products.index', ['category' => $category->slug]) }}"
                            class="cat-card card rounded-4 text-center text-decoration-none text-dark h-100">
                             <div class="cat-img rounded-top-4 d-flex align-items-center justify-content-center p-3">
                                 @if ($thumbSrc)
-                                    <img src="{{ $thumbSrc }}" alt="{{ $category->name }}" class="img-fluid">
+                                    <img src="{{ $thumbSrc }}" alt="{{ $categoryLabel }}" class="img-fluid">
                                 @else
                                     <i class="bi {{ $category->icon ?: 'bi-box' }} fs-1 text-primary"></i>
                                 @endif
                             </div>
                             <div class="card-body py-3">
-                                <div class="fw-bold">{{ $category->name }}</div>
-                                <small class="text-muted">{{ $category->products_count }} sản phẩm</small>
+                                <div class="fw-bold">{{ $categoryLabel }}</div>
+                                <small class="text-muted">{{ __('shop.products_count', ['count' => $category->products_count]) }}</small>
                             </div>
                         </a>
                     </div>
@@ -348,7 +351,7 @@
                         <small class="text-muted">{{ $section['subtitle'] }}</small>
                     </div>
                     <a href="{{ route('products.index', $section['query']) }}" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold">
-                        Xem tất cả <i class="bi bi-arrow-right ms-1"></i>
+                        {{ __('shop.view_all') }} <i class="bi bi-arrow-right ms-1"></i>
                     </a>
                 </div>
                 <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">

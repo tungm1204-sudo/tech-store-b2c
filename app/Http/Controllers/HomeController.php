@@ -72,9 +72,9 @@ class HomeController extends Controller
             $heroDeal = $topDiscount->first();
 
             $sections = [
-                ['title' => 'Giảm giá sâu', 'subtitle' => 'Ưu đãi tốt nhất hôm nay', 'icon' => 'bi-lightning-charge-fill text-danger', 'query' => ['sort' => 'newest'], 'items' => $topDiscount],
-                ['title' => 'Mua nhiều nhất', 'subtitle' => 'Được khách hàng tin chọn nhiều', 'icon' => 'bi-fire text-warning', 'query' => ['sort' => 'bestseller'], 'items' => $bestSellers],
-                ['title' => 'Sản phẩm nổi bật', 'subtitle' => 'Flagship hiệu năng & thiết kế đỉnh cao', 'icon' => 'bi-award-fill text-primary', 'query' => [], 'items' => $featured],
+                ['title' => __('shop.sec_discount_title'), 'subtitle' => __('shop.sec_discount_sub'), 'icon' => 'bi-lightning-charge-fill text-danger', 'query' => ['sort' => 'newest'], 'items' => $topDiscount],
+                ['title' => __('shop.sec_bestseller_title'), 'subtitle' => __('shop.sec_bestseller_sub'), 'icon' => 'bi-fire text-warning', 'query' => ['sort' => 'bestseller'], 'items' => $bestSellers],
+                ['title' => __('shop.sec_featured_title'), 'subtitle' => __('shop.sec_featured_sub'), 'icon' => 'bi-award-fill text-primary', 'query' => [], 'items' => $featured],
             ];
         }
 

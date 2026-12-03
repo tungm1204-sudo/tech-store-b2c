@@ -21,7 +21,7 @@
                 <span class="ts-product-badge-discount">-{{ $product->discount_percent }}%</span>
             @endif
             @if ((float) $product->effective_price >= 5000000)
-                <span class="ts-product-badge-installment">Trả góp 0%</span>
+                <span class="ts-product-badge-installment">{{ __('shop.installment_zero') }}</span>
             @endif
 
             @if ($thumbSrc)
@@ -35,7 +35,12 @@
             <div class="small text-primary fw-semibold mb-1" style="font-size: 0.74rem;">
                 {{ $product->brand->name ?? 'TechStore' }}
                 @if($product->category)
-                    <span class="text-muted fw-normal">• {{ $product->category->name }}</span>
+                    @php
+                        $cardCatLabel = \Illuminate\Support\Facades\Lang::has('shop.cat_' . $product->category->slug)
+                            ? __('shop.cat_' . $product->category->slug)
+                            : $product->category->name;
+                    @endphp
+                    <span class="text-muted fw-normal">• {{ $cardCatLabel }}</span>
                 @endif
             </div>
 
@@ -67,11 +72,11 @@
                         @if ($reviewCount > 0)
                             <strong class="text-dark">{{ number_format((float) $avgRating, 1) }}</strong> ({{ $reviewCount }})
                         @else
-                            <span>Mới</span>
+                            <span>{{ __('shop.new_badge') }}</span>
                         @endif
                     </span>
                     <span class="{{ $product->stock_quantity > 0 ? 'text-success' : 'text-danger' }} fw-medium">
-                        <i class="bi bi-circle-fill me-1" style="font-size: 0.45rem; vertical-align: middle;"></i>{{ $product->stock_quantity > 0 ? 'Còn ' . $product->stock_quantity : 'Hết hàng' }}
+                        <i class="bi bi-circle-fill me-1" style="font-size: 0.45rem; vertical-align: middle;"></i>{{ $product->stock_quantity > 0 ? __('shop.in_stock', ['count' => $product->stock_quantity]) : __('shop.out_of_stock') }}
                     </span>
                 </div>
             </div>
