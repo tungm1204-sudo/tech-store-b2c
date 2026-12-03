@@ -22,14 +22,14 @@
 
 ## 🛠️ Công Nghệ Sử Dụng
 
-- **Backend**: PHP 8.2+ / Laravel 10 (Eloquent ORM, Migration, Seeder, State Machine, Transaction Lock)
-- **Database**: MySQL 8.0 (16 bảng thiết kế chuẩn hóa 3NF, Foreign Keys, Indexes, Cascades)
-- **Frontend**: Blade Template Engine, Bootstrap 5.3, Bootstrap Icons, Chart.js, SweetAlert2
-- **Thanh toán & Tích hợp**: VietQR PayOS QR động, AI Gadget Advisor (Gemini heuristic recommendation)
-- **Kiểm thử & Đảm bảo chất lượng**:
-  - **E2E Automation**: PowerShell automated HTTP E2E suite (`test_techstore_e2e.ps1` - 27/27 test cases passed)
-  - **Tải & Hiệu năng**: Apache JMeter 5.6.3 (`tests/jmeter/TechStore_LoadTest.jmx`)
-  - **Bảo mật**: OWASP ZAP (Anti-CSRF, XSS filter, SQL Injection immunity, Security Headers `X-Frame-Options`, `X-Content-Type-Options`, `CSP`)
+- **Backend**: PHP `8.0.28` / Laravel `9.52.23` (Eloquent ORM, Migration, Seeder, State Machine, Transaction `lockForUpdate`)
+- **Database**: MySQL / MariaDB (16 bảng nghiệp vụ chuẩn hóa 3NF + 4 bảng hệ thống Laravel = 20 bảng, Foreign Keys, Indexes, Cascades)
+- **Frontend**: Blade Template Engine, Bootstrap `5.3.3`, Bootstrap Icons `1.11.3`, Chart.js `4.4.4` (self-hosted tại `public/vendor/`, không phụ thuộc CDN ngoài)
+- **Thanh toán & Tích hợp**: VietQR động (`img.vietqr.io`), AI Gadget Advisor, RESTful API v1 (`/api/v1/*`)
+- **Kiểm thử & Đảm bảo chất lượng** (xem trọn bộ minh chứng tại [docs/testing/TESTING_REPORT.md](docs/testing/TESTING_REPORT.md)):
+  - **PHPUnit `9.6.38`**: **65/65 tests PASS (`357 assertions`)** gồm Unit, Models Audit, Integration, Auth/RBAC, Cart/Checkout, Order/RMA và `SecurityAuditTest`
+  - **Hiệu năng Apache JMeter `5.6.3`**: Kịch bản [`tests/jmeter/TechStore_LoadTest.jmx`](tests/jmeter/TechStore_LoadTest.jmx) — `150` requests (10 concurrent users × 3 loops), **0.00% lỗi**, `6.32 req/s`
+  - **Bảo mật OWASP ZAP `2.17.1`**: Đã gia cố và quét kiểm chứng trên `182` endpoints — **0 High / 0 Medium / 0 Low** ([zap_report_after_fix.html](docs/testing/zap_report_after_fix.html))
 
 ---
 
@@ -92,10 +92,12 @@ Truy cập hệ thống tại: **`http://127.0.0.1:8000`**
 
 | Vai Trò | Email | Mật Khẩu | Quyền Hạn |
 |:---|:---|:---|:---|
-| **Quản trị viên (Admin)** | `admin@techstore.vn` | `password` | Toàn quyền Quản trị, Xem Báo cáo Analytics, Duyệt bảo hành |
-| **Nhân viên (Staff)** | `staff@techstore.vn` | `password` | Quản lý Đơn hàng, Nhập kho, Đổi trạng thái giao hàng |
-| **Khách hàng 1** | `customer@techstore.vn` | `password` | Mua sắm, Đặt hàng, VietQR, Đánh giá sản phẩm đã mua |
-| **Khách hàng 2 (Tự)** | `tu.nm@techstore.vn` | `password` | Mua sắm, Lịch sử đơn hàng, Gửi yêu cầu RMA bảo hành |
+| **Quản trị viên (Admin — Tự)** | `tu@techstore.vn` | `password123` | Toàn quyền Quản trị, Analytics, Duyệt đánh giá, RBAC, Phê duyệt nhập kho |
+| **Quản trị viên (Admin Demo)** | `admin@techstore.vn` | `password123` | Toàn quyền hệ thống Quản trị |
+| **Nhân viên (Staff Demo)** | `staff@techstore.vn` | `password123` | Xử lý đơn hàng, Thẩm định RMA, Lập phiếu nhập kho |
+| **Khách hàng (Customer)** | `customer@techstore.vn` | `password123` | Mua hàng VietQR/COD, Sổ địa chỉ, Đánh giá sản phẩm, Gửi yêu cầu RMA |
+
+> **Đồng bộ CSDL cho thành viên sau khi `git pull`:** Chạy `php artisan migrate:fresh --seed` hoặc import trực tiếp [`database/tech_store_db_backup.sql`](database/tech_store_db_backup.sql) (`80 KB`, đã bao gồm đủ 16 sản phẩm kèm ảnh thật và 20 bảng).
 
 ---
 
@@ -142,30 +144,35 @@ tech-store/
 │   └── Models/                         # 16 Eloquent Models (User, Order, Product...)
 ├── database/
 │   ├── migrations/                     # 16 Files Migration tạo bảng chuẩn hóa 3NF
-│   ├── seeders/DatabaseSeeder.php      # Nạp dữ liệu giả lập thực tế
-│   └── tech_store_db_backup.sql        # Bản sao lưu SQL đầy đủ (130 KB)
+│   ├── seeders/DatabaseSeeder.php      # Nạp dữ liệu mẫu thực tế (16 ảnh thật)
+│   └── tech_store_db_backup.sql        # Bản sao lưu SQL đầy đủ chuẩn utf8mb4
+├── public/
+│   ├── images/products/                # 16 ảnh thiết bị thật & .htaccess bảo vệ
+│   ├── js/app-handlers.js              # Handler sự kiện dùng chung tuân thủ CSP nonce
+│   └── vendor/                         # Self-hosted Bootstrap, Icons & Chart.js
 ├── resources/views/                    # Giao diện Blade Templates hiện đại
 │   ├── layouts/app.blade.php           # Layout khách hàng (Responsive Navbar, Cart)
 │   ├── layouts/admin.blade.php         # Layout quản trị (Sidebar, Stats)
-│   ├── catalog/                        # Giao diện sản phẩm & chi tiết
-│   ├── checkout/                       # Giao diện thanh toán & VietQR
+│   ├── catalog/                        # Giao diện sản phẩm & bộ lọc
+│   ├── checkout/                       # Giao diện thanh toán COD & VietQR
 │   ├── orders/                         # Quản lý & tra cứu đơn hàng
-│   └── admin/                          # Báo cáo biểu đồ doanh thu & sản phẩm
-├── tests/                              # Bộ kiểm thử tự động
-│   ├── jmeter/                         # Kịch bản Apache JMeter (.jmx & benchmark)
-│   └── zap/                            # Báo cáo quét lỗ hổng OWASP ZAP
-├── HUONG_DAN_NHOM_CHI_TIET.md          # Sổ tay cầm tay chỉ việc cho từng thành viên
-└── DEPLOYMENT_GUIDE.md                 # Hướng dẫn triển khai Production
+│   └── admin/                          # Dashboard biểu đồ, đơn hàng, kho, RBAC
+├── docs/
+│   ├── BAO_CAO_CA_NHAN_NGUYEN_MINH_TU.md # Báo cáo tổng kết phần việc cá nhân
+│   └── testing/                        # Báo cáo & minh chứng PHPUnit / JMeter / OWASP ZAP
+├── tests/
+│   ├── Feature/                        # Bộ kiểm thử tích hợp & SecurityAuditTest.php
+│   └── jmeter/TechStore_LoadTest.jmx   # Kịch bản kiểm thử tải Apache JMeter 5.6.3
+└── DEPLOYMENT_GUIDE.md                 # Hướng dẫn triển khai Local / Hosting
 ```
 
 ---
 
-## 📜 Tài Liệu Báo Cáo Đi Kèm
+## 📜 Tài Liệu Kiểm Thử & Báo Cáo Cá Nhân
 
-Các tài liệu chính thức theo quy chuẩn môn học được đính kèm tại thư mục gốc:
-1. **`Bao_Cao_BTL_TechStore_B2C_Nhom5_NguyenMinhTu.docx`**: Bản báo cáo đầy đủ 6 chương (5.05 MB) gồm đầy đủ sơ đồ CSDL, Use Case, Sequence, Kiến trúc và kiểm thử JMeter/ZAP.
-2. **`Huong_Dan_Cam_Tay_Chi_Viec_Cho_Ca_Nhom_TechStore_B2C.docx`**: Hướng dẫn hỏi đáp bảo vệ đồ án và giải thích code cho từng người.
-3. **`Huong_Dan_Bat_Dau_Trien_Khai_Tu_Con_So_0_10_Ngay_TechStore_B2C.docx`**: Lịch trình 10 ngày hành động chi tiết từng giờ.
+1. **Báo cáo Kiểm thử Tổng hợp (PHPUnit, JMeter, OWASP ZAP):** [`docs/testing/TESTING_REPORT.md`](docs/testing/TESTING_REPORT.md)
+2. **Báo cáo Kết quả Quét OWASP ZAP 2.17.1 (0 High/Medium/Low):** [`docs/testing/zap_report_after_fix.html`](docs/testing/zap_report_after_fix.html)
+3. **Báo cáo Công việc Cá nhân — Nguyễn Minh Tự (MSSV: 20232059):** [`docs/BAO_CAO_CA_NHAN_NGUYEN_MINH_TU.md`](docs/BAO_CAO_CA_NHAN_NGUYEN_MINH_TU.md)
 
 ---
 *© 2026 Nhóm 5 - Mọi đóng góp xin liên hệ Nguyễn Minh Tự (nguyenminhtu1242005@gmail.com).*
