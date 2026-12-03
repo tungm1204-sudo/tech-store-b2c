@@ -89,4 +89,12 @@ class HomeController extends Controller
 
         return back();
     }
+
+    public function health()
+    {
+        return response()->json([
+            'status' => 'ok',
+            'app' => config('app.name', 'TechStore B2C'),
+        ]);
+    }
 }

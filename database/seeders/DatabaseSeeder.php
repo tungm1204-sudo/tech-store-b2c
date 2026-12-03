@@ -20,27 +20,50 @@ use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Schema;
 
 class DatabaseSeeder extends Seeder
 {
     public function run()
     {
-        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
-        WarrantyRequest::truncate();
-        Review::truncate();
-        StockReceiptItem::truncate();
-        StockReceipt::truncate();
-        OrderItem::truncate();
-        Order::truncate();
-        Coupon::truncate();
-        ProductVariant::truncate();
-        ProductImage::truncate();
-        Product::truncate();
-        Brand::truncate();
-        Category::truncate();
-        UserAddress::truncate();
-        User::truncate();
-        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        $driver = DB::getDriverName();
+        if ($driver === 'pgsql') {
+            DB::statement('TRUNCATE TABLE warranty_requests, reviews, stock_receipt_items, stock_receipts, order_items, orders, coupons, product_variants, product_images, products, brands, categories, user_addresses, users RESTART IDENTITY CASCADE');
+        } else {
+            Schema::disableForeignKeyConstraints();
+            if ($driver === 'mysql') {
+                WarrantyRequest::truncate();
+                Review::truncate();
+                StockReceiptItem::truncate();
+                StockReceipt::truncate();
+                OrderItem::truncate();
+                Order::truncate();
+                Coupon::truncate();
+                ProductVariant::truncate();
+                ProductImage::truncate();
+                Product::truncate();
+                Brand::truncate();
+                Category::truncate();
+                UserAddress::truncate();
+                User::truncate();
+            } else {
+                WarrantyRequest::query()->delete();
+                Review::query()->delete();
+                StockReceiptItem::query()->delete();
+                StockReceipt::query()->delete();
+                OrderItem::query()->delete();
+                Order::query()->delete();
+                Coupon::query()->delete();
+                ProductVariant::query()->delete();
+                ProductImage::query()->delete();
+                Product::query()->delete();
+                Brand::query()->delete();
+                Category::query()->delete();
+                UserAddress::query()->delete();
+                User::query()->delete();
+            }
+            Schema::enableForeignKeyConstraints();
+        }
 
         $pwd = Hash::make('password123');
 

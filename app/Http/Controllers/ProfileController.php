@@ -128,7 +128,10 @@ class ProfileController extends Controller
 
             // Nếu user bỏ chọn mặc định ở địa chỉ duy nhất đang mặc định, tự động giữ lại 1 địa chỉ mặc định
             if (! UserAddress::where('user_id', $userId)->where('is_default', true)->exists()) {
-                UserAddress::where('user_id', $userId)->orderBy('id')->limit(1)->update(['is_default' => true]);
+                $fallback = UserAddress::where('user_id', $userId)->orderBy('id')->first();
+                if ($fallback) {
+                    $fallback->update(['is_default' => true]);
+                }
             }
         });
 
@@ -162,7 +165,10 @@ class ProfileController extends Controller
             $address->delete();
 
             if ($wasDefault) {
-                UserAddress::where('user_id', $userId)->orderBy('id')->limit(1)->update(['is_default' => true]);
+                $fallback = UserAddress::where('user_id', $userId)->orderBy('id')->first();
+                if ($fallback) {
+                    $fallback->update(['is_default' => true]);
+                }
             }
         });
 

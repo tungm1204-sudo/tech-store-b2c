@@ -36,6 +36,7 @@ use App\Http\Controllers\Admin\ProductController as AdminProductController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/locale/{locale}', [HomeController::class, 'switchLocale'])->name('locale.switch');
+Route::get('/health', [HomeController::class, 'health'])->name('health');
 
 // Đăng nhập nhanh để test khi chưa có trang Login (chỉ bật khi APP_ENV=local và ENABLE_DEV_LOGIN=true)
 if (app()->environment('local') && filter_var(env('ENABLE_DEV_LOGIN', false), FILTER_VALIDATE_BOOLEAN)) {

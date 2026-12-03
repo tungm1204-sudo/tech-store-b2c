@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\Category;
 use App\Services\CartService;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use App\Models\Order;
@@ -19,6 +20,10 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot()
     {
+        if (app()->environment('production') || filter_var(env('FORCE_HTTPS', false), FILTER_VALIDATE_BOOLEAN)) {
+            URL::forceScheme('https');
+        }
+
         Paginator::useBootstrapFive();
         Order::observe(OrderObserver::class);
 

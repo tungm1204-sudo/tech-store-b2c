@@ -72,6 +72,15 @@
    php artisan view:cache
    ```
 
+### 4.1. Triển khai tự động lên Render (Docker + PostgreSQL + HTTPS miễn phí)
+Dự án đã tích hợp sẵn **Render Blueprint** (`render.yaml`), `Dockerfile` (PHP 8.2 Apache với `pdo_pgsql`, `pdo_mysql`, `pdo_sqlite`, `gd`, `mbstring`, `zip`) và script khởi động `docker/render-entrypoint.sh`:
+
+1. Truy cập **Render Dashboard** $\rightarrow$ **New +** $\rightarrow$ **Blueprint**.
+2. Kết nối repository GitHub `tungm1204-sudo/tech-store-b2c` (nhánh `main`) và bấm **Apply**.
+3. Render tự động khởi tạo **PostgreSQL Free (`techstore-db`)** và **Web Service Docker (`techstore-b2c`, region Singapore)**:
+   - Tự sinh `APP_KEY` chuẩn AES-256 (`base64:`), bật `FORCE_HTTPS=true`, `SESSION_SECURE_COOKIE=true`, `TrustProxies='*'` và header HSTS.
+   - Khi container khởi động lần đầu: tự chạy `php artisan migrate --force`, tự nạp 16 sản phẩm + 16 ảnh thật + tài khoản demo (`User::count() === 0`), cache cấu hình/route/view và kiểm tra sống qua endpoint `/health`.
+
 ---
 
 ## 5. Quy trình Quản lý Mã nguồn Git / GitHub (Nhóm 5 Thành viên)
